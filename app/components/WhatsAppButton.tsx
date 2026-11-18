@@ -37,6 +37,23 @@ export default function WhatsAppButton() {
   // Wordt true zodra de bezoeker bij de intro van "Onze diensten" is (of er al
   // voorbij). Pagina's zonder dat blok krijgen geen automatische popup.
   const [reachedDiensten, setReachedDiensten] = useState(false)
+  // Onderaan de pagina verdwijnt de knop (zodat hij de footer niet overlapt) en
+  // komt hij zacht terug zodra de bezoeker weer omhoog scrolt.
+  const [atBottom, setAtBottom] = useState(false)
+
+  useEffect(() => {
+    function check() {
+      const doc = document.documentElement
+      setAtBottom(window.scrollY + window.innerHeight >= doc.scrollHeight - 80)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [pathname])
 
   useEffect(() => {
     if (reachedDiensten) return
@@ -113,7 +130,13 @@ export default function WhatsAppButton() {
    * zetten pointer-events weer aan.
    */
   return (
-    <div ref={rootRef} className="pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div
+      ref={rootRef}
+      inert={atBottom}
+      className={`pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        atBottom ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
+      }`}
+    >
       {/* Chat-popup */}
       <div
         role="dialog"

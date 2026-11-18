@@ -71,7 +71,7 @@ export default function PrivacybeleidPage() {
 
             <Block title="Wie zijn wij?">
               <p>
-                Telesto Motors is verantwoordelijk voor de verwerking van uw gegevens. Contact:{' '}
+                Telesto Motors (KvK-nummer 94648042) is verantwoordelijk voor de verwerking van uw gegevens. Contact:{' '}
                 <a href="mailto:info@telestomotors.nl" className="text-bronze hover:underline">info@telestomotors.nl</a> of{' '}
                 <a href="tel:+31620779977" className="text-bronze hover:underline">+31 (0)6 20 77 99 77</a>.
               </p>

@@ -2,7 +2,7 @@ import { DEFAULT_NAV } from './nav'
 
 export default function Footer() {
   return (
-    <footer className="-mt-px bg-footer pt-16 pb-28 text-white/80">
+    <footer className="-mt-px bg-footer pt-16 pb-8 text-white/80">
       <div className="mx-auto grid max-w-container gap-10 px-6 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -37,6 +37,7 @@ export default function Footer() {
             <li>info@telestomotors.nl</li>
             <li>+31 (0)6 20 77 99 77</li>
             <li>Nederland</li>
+            <li>KvK: 94648042</li>
           </ul>
         </div>
         <div>

@@ -108,7 +108,7 @@ const jsonLd = {
   ],
   image: "https://telestomotors.nl/images/hero-bmw.jpg",
   logo: "https://telestomotors.nl/images/telesto-logo-color.svg",
-  sameAs: ["https://www.instagram.com/telesto.motors"],
+  sameAs: ["https://www.instagram.com/telesto.motors", "https://www.facebook.com/profile.php?id=61596256141311"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Auto-advies diensten",

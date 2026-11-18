@@ -374,6 +374,18 @@ export default async function ServicePage({
                       included ? 'bg-bronze/15 text-bronze' : 'bg-white/[0.05] text-white/40'
                     }`}
                   >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-3.5 w-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      {included ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}
+                    </svg>
                     {included ? 'Inbegrepen' : 'Niet inbegrepen'}
                   </span>
                   <h3 className={`font-serif text-2xl font-light leading-snug ${included ? 'text-white' : 'text-white/45'}`}>

@@ -88,6 +88,22 @@ export default function CookieConsent() {
   const [forced, setForced] = useState(false)
   const [details, setDetails] = useState(false)
   const [draft, setDraft] = useState<Consent>({ analytics: false, external: false })
+  // Onderaan de pagina verdwijnt het icoon zacht en komt het terug bij omhoog scrollen.
+  const [atBottom, setAtBottom] = useState(false)
+
+  useEffect(() => {
+    function check() {
+      const doc = document.documentElement
+      setAtBottom(window.scrollY + window.innerHeight >= doc.scrollHeight - 80)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [])
 
   useEffect(() => {
     setMounted(true)
@@ -135,10 +151,14 @@ export default function CookieConsent() {
       {!open && (
         <button
           type="button"
+          inert={atBottom}
+          tabIndex={atBottom ? -1 : undefined}
           onClick={openCookieSettings}
           aria-label="Cookie-instellingen"
           title="Cookie-instellingen"
-          className="fixed bottom-4 left-4 z-[60] flex h-11 w-11 items-center justify-center rounded-full bg-[#22262E] text-bronze ring-1 ring-bronze/50 transition-colors hover:text-white hover:ring-bronze sm:bottom-6 sm:left-6"
+          className={`fixed bottom-4 left-4 z-[60] flex h-11 w-11 items-center justify-center rounded-full bg-[#22262E] text-bronze ring-1 ring-bronze/50 transition-[opacity,transform,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white hover:ring-bronze motion-reduce:transition-none sm:bottom-6 sm:left-6 ${
+            atBottom ? 'pointer-events-none translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
+          }`}
           style={{ boxShadow: 'inset 0 0 14px 0 rgba(166,132,99,0.22), 0 10px 24px -8px rgba(0,0,0,0.5)' }}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
