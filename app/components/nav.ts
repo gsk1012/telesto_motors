@@ -8,6 +8,7 @@ export const DEFAULT_NAV: NavLink[] = [
   { label: 'Diensten', href: '/diensten' },
   { label: 'Over ons', href: '/over-ons' },
   { label: 'Pakketten', href: '/pakketten' },
+  { label: 'Veelgestelde vragen', href: '/veelgestelde-vragen' },
   { label: 'Contact', href: '/contact' },
 ]
 

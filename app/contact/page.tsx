@@ -297,8 +297,8 @@ export default function ContactPage() {
       {/* ===== Direct contact (full-bleed split, same language as "Wie wij zijn") ===== */}
       <section id="direct-contact" className="scroll-mt-24 overflow-hidden bg-[#191D23] text-white">
         <div className="grid items-stretch lg:grid-cols-2">
-          {/* Flush photo with the openingstijden settled into its base */}
-          <div className="relative order-2 min-h-[460px] w-full lg:order-1 lg:min-h-[640px]">
+          {/* Links: foto met de intro bovenin */}
+          <div className="relative min-h-[460px] w-full lg:min-h-[720px]">
             <Image
               src="/images/contact/bereikbaar.jpg"
               alt="Telefoon, autosleutel en een kop koffie op een bureau in warm avondlicht"
@@ -308,48 +308,36 @@ export default function ContactPage() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#191D23] via-[#191D23]/40 to-transparent"
+              className="absolute inset-0 bg-gradient-to-b from-[#191D23] via-[#191D23]/55 to-[#191D23]/10"
             />
-            <div className="absolute inset-x-0 bottom-0 px-6 pb-10 sm:px-10 lg:px-14 lg:pb-14 xl:px-20">
-              <div className="animate-on-scroll max-w-sm" data-delay="0.2s">
-                <p className="text-lg font-semibold uppercase tracking-widest text-bronze">Openingstijden</p>
-                <ul className="mt-5 space-y-2.5">
-                  {HOURS.map((row) => (
-                    <li key={row.day} className="flex items-baseline justify-between gap-6 text-[15px]">
-                      <span className="text-white/70">{row.day}</span>
-                      <span className="font-medium text-white">{row.time}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 text-sm leading-relaxed text-white/60">
-                  Bezoek op afspraak. Ook &apos;s avonds bereikbaar voor wie overdag werkt.
-                </p>
-              </div>
+            <div className="absolute inset-x-0 top-0 px-6 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pt-24 xl:px-20">
+              <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
+                Direct contact
+              </p>
+              <SplitHeading
+                lines={['Liever direct', 'contact?']}
+                className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3]"
+              />
+              <p className="animate-on-scroll mt-5 max-w-md text-lg leading-relaxed text-white/75" data-delay="0.1s">
+                Bellen, appen of mailen kan natuurlijk ook. Je krijgt altijd direct een adviseur
+                te spreken, geen keuzemenu.
+              </p>
             </div>
           </div>
 
-          {/* Heading + direct channels */}
-          <div className="order-1 flex flex-col justify-center px-6 py-16 sm:py-20 lg:order-2 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20 xl:pr-20">
+          {/* Rechts: alle contactinformatie */}
+          <div className="flex flex-col justify-center px-6 py-16 sm:py-20 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20 xl:pr-20">
             <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
-              Direct contact
+              Neem contact op
             </p>
-            <SplitHeading
-              lines={['Liever direct', 'contact?']}
-              className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3]"
-            />
-            <p className="animate-on-scroll mt-5 max-w-md text-lg leading-relaxed text-white/65" data-delay="0.1s">
-              Bellen, appen of mailen kan natuurlijk ook. Je krijgt altijd direct een adviseur
-              te spreken, geen keuzemenu.
-            </p>
-
-            <div className="mt-10 flex max-w-lg flex-col gap-3">
+            <div className="mt-5 flex max-w-lg flex-col gap-3">
               {CHANNELS.map((channel, i) => (
                 <a
                   key={channel.label}
                   href={channel.href}
                   {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="animate-on-scroll group flex items-center gap-5 rounded-2xl bg-white/[0.04] px-6 py-5 ring-1 ring-white/10 transition-colors duration-200 hover:bg-white/[0.09]"
-                  data-delay={`${0.16 + i * 0.08}s`}
+                  data-delay={`${0.08 + i * 0.08}s`}
                 >
                   <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-bronze/20 text-bronze">
                     {channel.icon}
@@ -361,6 +349,21 @@ export default function ContactPage() {
                   <ChevronRightIcon className="ml-auto h-4 w-4 flex-none text-white/30 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-bronze" />
                 </a>
               ))}
+            </div>
+
+            <div className="animate-on-scroll mt-12 max-w-lg" data-delay="0.3s">
+              <p className="text-lg font-semibold uppercase tracking-widest text-bronze">Openingstijden</p>
+              <ul className="mt-5 space-y-2.5">
+                {HOURS.map((row) => (
+                  <li key={row.day} className="flex items-baseline justify-between gap-6 text-[15px]">
+                    <span className="text-white/70">{row.day}</span>
+                    <span className="font-medium text-white">{row.time}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm leading-relaxed text-white/60">
+                Bezoek op afspraak. Ook &apos;s avonds bereikbaar voor wie overdag werkt.
+              </p>
             </div>
           </div>
         </div>

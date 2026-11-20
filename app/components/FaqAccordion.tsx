@@ -83,12 +83,12 @@ export default function FaqAccordion({ items, variant = 'light' }: { items: FaqI
                 {item.question}
                 <span
                   aria-hidden="true"
-                  className={`flex h-8 w-8 flex-none items-center justify-center rounded-full transition-transform duration-200 motion-reduce:transition-none ${skin.icon} ${
-                    isOpen ? 'rotate-45' : ''
+                  className={`flex h-8 w-8 flex-none items-center justify-center rounded-full transition-transform duration-300 motion-reduce:transition-none ${skin.icon} ${
+                    isOpen ? 'rotate-180' : ''
                   }`}
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
                   </svg>
                 </span>
               </button>

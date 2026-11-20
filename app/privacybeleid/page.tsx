@@ -42,6 +42,7 @@ const NAV = [
   { label: 'Over ons', href: '/#over' },
   { label: 'Diensten', href: '/diensten' },
   { label: 'Pakketten', href: '/pakketten' },
+  { label: 'Veelgestelde vragen', href: '/veelgestelde-vragen' },
   { label: 'Contact', href: '/#contact' },
 ]
 

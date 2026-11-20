@@ -84,6 +84,9 @@ export default function ReviewsSpotlight() {
   const inView = useInView(sectionRef, "0px");
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  // Paginatie-puntjes: aantal posities waar de slider kan stilstaan + de actieve.
+  const [pages, setPages] = useState(REVIEWS.length);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -99,6 +102,33 @@ export default function ReviewsSpotlight() {
     if (!el || !card) return 0;
     const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
     return card.offsetWidth + gap;
+  };
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const update = () => {
+      const card = el.firstElementChild as HTMLElement | null;
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+      const stepW = card.offsetWidth + gap;
+      const max = el.scrollWidth - el.clientWidth;
+      const count = Math.max(1, Math.round(max / stepW) + 1);
+      setPages(count);
+      const atEnd = el.scrollLeft >= max - 4;
+      setActive(atEnd ? count - 1 : Math.min(count - 1, Math.round(el.scrollLeft / stepW)));
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const goTo = (i: number) => {
+    trackRef.current?.scrollTo({ left: i * step(), behavior: reduced ? "auto" : "smooth" });
   };
 
   const go = useCallback(
@@ -204,18 +234,43 @@ export default function ReviewsSpotlight() {
               ))}
             </ul>
 
-            <div className="mt-6 flex justify-center gap-3">
-              {(["prev", "next"] as const).map((dir) => (
+            <div className="mt-6 flex flex-col items-center gap-3">
+              <div className="flex items-center gap-2" role="group" aria-label="Kies review">
+                {Array.from({ length: pages }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={`Ga naar review ${i + 1}`}
+                    aria-current={i === active}
+                    className="flex h-5 items-center justify-center px-0.5"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        i === active ? "w-6 bg-bronze" : "w-2 bg-white/25 hover:bg-white/50"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-3">
                 <button
-                  key={dir}
                   type="button"
-                  onClick={() => go(dir === "next" ? 1 : -1)}
-                  aria-label={dir === "next" ? "Volgende review" : "Vorige review"}
-                  className="btn-gold flex h-11 w-11 items-center justify-center rounded-full"
+                  onClick={() => go(-1)}
+                  aria-label="Vorige review"
+                  className="btn-gold flex h-11 w-11 flex-none items-center justify-center rounded-full"
                 >
-                  <Arrow dir={dir} />
+                  <Arrow dir="prev" />
                 </button>
-              ))}
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label="Volgende review"
+                  className="btn-gold flex h-11 w-11 flex-none items-center justify-center rounded-full"
+                >
+                  <Arrow dir="next" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

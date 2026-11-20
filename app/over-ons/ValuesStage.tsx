@@ -128,11 +128,25 @@ export default function ValuesStage() {
                             onFocus={() => setPaused(true)}
                             onBlur={() => setPaused(false)}
                             aria-expanded={on}
-                            className={`text-left font-sans text-2xl/[1.2] font-light uppercase tracking-[0.04em] transition-colors duration-500 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bronze sm:text-3xl/[1.2] lg:text-4xl/[1.2] ${
+                            className={`flex w-full items-center justify-between gap-4 text-left font-sans text-2xl/[1.2] font-light uppercase tracking-[0.04em] transition-colors duration-500 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bronze sm:text-3xl/[1.2] lg:text-4xl/[1.2] ${
                               on ? 'text-white' : 'text-white/40 hover:text-white/70'
                             }`}
                           >
                             {v.title}
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth={1.75}
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                              className={`h-6 w-6 flex-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-8 sm:w-8 ${
+                                on ? 'rotate-180 text-bronze' : 'rotate-0'
+                              }`}
+                            >
+                              <path d="M6 9l6 6 6-6" />
+                            </svg>
                           </button>
                         </h3>
                         <div

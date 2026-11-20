@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: 'https://telestomotors.nl/veelgestelde-vragen',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: 'https://telestomotors.nl/contact',
       lastModified: new Date(),
       changeFrequency: 'monthly',

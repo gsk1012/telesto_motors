@@ -29,6 +29,8 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(base); // start in de middelste set
   const [slideW, setSlideW] = useState(0);
+  // Aantal tegelijk zichtbare slides; de middelste wordt iets uitgelicht (vanaf 3).
+  const [visible, setVisible] = useState(1);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -37,7 +39,12 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
   useEffect(() => {
     const measure = () => {
       const first = trackRef.current?.children[0] as HTMLElement | undefined;
-      if (first) setSlideW(first.getBoundingClientRect().width);
+      if (first) {
+        const w = first.getBoundingClientRect().width;
+        setSlideW(w);
+        const viewport = trackRef.current?.parentElement?.clientWidth ?? 0;
+        setVisible(w > 0 ? Math.round(viewport / w) : 1);
+      }
     };
     measure();
     window.addEventListener("resize", measure);
@@ -73,7 +80,7 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
   }, [animate]);
 
   // Autoplay — geeft de "oneindige" beweging; pauzeert bij hover, verborgen tab
-  // en wanneer de sectie buiten beeld staat (scheelt een re-render per 2s).
+  // en wanneer de sectie buiten beeld staat (scheelt een re-render per 3,5s).
   useEffect(() => {
     if (paused || reduced || slideW === 0 || !inView) return;
     const id = setInterval(next, 2000);
@@ -139,20 +146,23 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
           <div
             ref={trackRef}
             onTransitionEnd={onTransitionEnd}
-            className="flex py-4 sm:py-6"
+            className="flex py-4 sm:py-10"
             style={{
               transform: `translate3d(-${index * slideW}px, 0, 0)`,
               transition: animate
-                ? "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)"
+                ? "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)"
                 : "none",
             }}
           >
             {loop.map((post, i) => {
               const clone = i < base || i >= base * 2;
+              const featured = visible >= 3 && i === index + Math.floor(visible / 2);
               return (
                 <div
                   key={i}
-                  className="w-[68%] shrink-0 px-1 sm:w-1/3 sm:px-1.5 lg:w-1/5"
+                  className={`relative w-[68%] shrink-0 px-1 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-1/3 sm:px-2 lg:w-1/5 lg:px-5 ${
+                    featured ? "z-10 scale-[1.18]" : "z-0 scale-100"
+                  }`}
                   aria-hidden={clone}
                 >
                   <a
