@@ -20,3 +20,6 @@ dist/
 npm-debug.log*
 tsconfig.tsbuildinfo
 .vercel
+
+# VS Code Local History
+.history/
