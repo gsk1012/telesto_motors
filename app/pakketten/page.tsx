@@ -134,6 +134,7 @@ export default function PlansPage() {
             <SplitHeading
               as="h1"
               lines={['Kies hoeveel we je', 'uit handen nemen']}
+              lineClassName="[text-wrap:balance]"
               className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
             />
             <p
