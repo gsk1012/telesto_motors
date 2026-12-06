@@ -5,15 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "./useInView";
 
 // Desktop: `src` full-bleed achter de tekst.
-// Mobiel: `mobileSrc` vult de hele hero; staande versie (3:5) met de auto gecentreerd en
+// Mobiel: `mobileSrc` vult de hele hero; staande versie (ca. 1:1,85) met de auto gecentreerd en
 // kleiner in beeld (achtergrond boven/onder aangevuld). `focus` = horizontale positie.
 // `topShade`: donker verloop bovenaan voor lichte foto's, zodat logo en menu leesbaar blijven.
 type Slide = { src: string; mobileSrc?: string; alt: string; focus: string; topShade?: boolean };
 
 const SLIDES: Slide[] = [
-  { src: "/images/hero/hero-bmw-x5-breed.webp", mobileSrc: "/images/hero/hero-bmw-x5-mobiel-lang.webp", alt: "Onafhankelijke autokeuring door Telesto", focus: "object-[50%_center]" },
-  { src: "/images/hero/hero-tesla-desktop.webp", mobileSrc: "/images/hero/hero-tesla-mobiel.webp", alt: "Droomauto klaar voor overhandiging", focus: "object-[50%_center]", topShade: true },
-  { src: "/images/hero/hero-mercedes-s-ver6.webp", mobileSrc: "/images/hero/hero-mercedes-s-mobiel-zoom.webp", alt: "Premium auto geselecteerd door Telesto", focus: "object-[50%_center]" },
+  { src: "/images/hero/hero-bmw-x5-breed.webp", mobileSrc: "/images/hero/hero-bmw-x5-m.webp", alt: "Onafhankelijke autokeuring door Telesto", focus: "object-[50%_center]" },
+  { src: "/images/hero/hero-tesla-desktop.webp", mobileSrc: "/images/hero/hero-tesla-m.webp", alt: "Droomauto klaar voor overhandiging", focus: "object-[50%_center]", topShade: true },
+  { src: "/images/hero/hero-mercedes-s-ver6.webp", mobileSrc: "/images/hero/hero-mercedes-s-m.webp", alt: "Premium auto geselecteerd door Telesto", focus: "object-[50%_center]" },
 ];
 
 const INTERVAL = 5000;

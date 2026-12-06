@@ -19,7 +19,7 @@ export default function Home() {
       <StickyNav />
 
       {/* ===== Hero ===== */}
-      <section className="relative flex min-h-[72svh] w-full items-center overflow-hidden bg-[#191D23] md:min-h-[88svh] md:items-start md:bg-transparent">
+      <section className="relative flex min-h-[82svh] w-full items-center overflow-hidden bg-[#191D23] md:min-h-[88svh] md:items-start md:bg-transparent">
         <HeroSlider />
         {/* mobiel: extra donkere laag zodat de kop over de foto leesbaar blijft */}
         <div className="absolute inset-0 bg-black/45 md:hidden" />
