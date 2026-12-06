@@ -104,7 +104,7 @@ export default function DienstenPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero (full-height parallax photo, copy weighted to the left) ===== */}
-      <section className="relative flex min-h-[62svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
           src="/images/diensten/hero-bmw-m.webp"
           alt="Drie BMW's in een donkere studio met blauwe en rode rook, geselecteerd door Telesto Motors"

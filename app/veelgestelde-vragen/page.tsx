@@ -84,7 +84,7 @@ export default function FaqPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero ===== */}
-      <section className="relative flex min-h-[60svh] w-full items-end overflow-hidden md:min-h-[76svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
           src="/images/faq-showroom-hd.webp"
           alt="Donkere showroom met twee Audi's, gezien van achteren"

@@ -131,7 +131,7 @@ export default async function ServicePage({
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero banner (same parallax banner as the other pages) ===== */}
-      <section className="relative flex min-h-[62svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
           src={service.heroImage ?? service.image}
           alt={`Telesto Motors, ${service.title}`}

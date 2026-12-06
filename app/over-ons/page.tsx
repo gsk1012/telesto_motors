@@ -139,7 +139,7 @@ export default function OverOnsPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero banner ===== */}
-      <section className="relative flex min-h-[62svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
           src="/images/over-ons/hero-bmw-x7-hd.webp"
           alt="Zwarte BMW X7 geparkeerd tussen dennenbomen in het zonlicht"

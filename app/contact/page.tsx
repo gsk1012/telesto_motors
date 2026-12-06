@@ -211,7 +211,7 @@ export default function ContactPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="#formulier" />
 
       {/* ===== Hero banner (same parallax banner as the other pages) ===== */}
-      <section className="relative flex min-h-[62svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
           src="/images/contact/hero-audi-a6.webp"
           alt="Achterkant van een Audi A6 met verlichte achterlichten bij zonsondergang"
