@@ -27,7 +27,7 @@ export const metadata: Metadata = {
       'Van persoonlijk advies en technische keuring tot prijsonderhandeling, begeleiding en EV-advies. Onafhankelijk autoadvies dat luistert naar jouw wensen.',
     images: [
       {
-        url: '/images/diensten/hero.jpg',
+        url: '/images/diensten/hero-bmw-m.webp',
         width: 2000,
         height: 1125,
         alt: 'Telesto Motors — Diensten',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: 'Diensten | Telesto Motors',
     description:
       'Van persoonlijk advies en technische keuring tot prijsonderhandeling, begeleiding en EV-advies.',
-    images: ['/images/diensten/hero.jpg'],
+    images: ['/images/diensten/hero-bmw-m.webp'],
   },
 }
 
@@ -106,10 +106,10 @@ export default function DienstenPage() {
       {/* ===== Hero (full-height parallax photo, copy weighted to the left) ===== */}
       <section className="relative flex min-h-[62svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
-          src="/images/diensten/hero.jpg"
-          alt="Autoadviseur van Telesto Motors keurt een premium sedan bij het geopende portier in het warme avondlicht"
+          src="/images/diensten/hero-bmw-m.webp"
+          alt="Drie BMW's in een donkere studio met blauwe en rode rook, geselecteerd door Telesto Motors"
           priority
-          className="object-cover object-[62%_center] md:object-center"
+          className="object-cover object-[49%_center] md:object-center"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />

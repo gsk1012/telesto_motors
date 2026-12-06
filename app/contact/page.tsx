@@ -33,7 +33,7 @@ export const metadata: Metadata = {
       'Stel je vraag of plan direct een vrijblijvende kennismaking. Bellen, appen of mailen kan ook. Reactie binnen één werkdag.',
     images: [
       {
-        url: '/images/contact/hero.jpg',
+        url: '/images/contact/hero-audi-a6.webp',
         width: 2000,
         height: 1116,
         alt: 'Telesto Motors — Contact',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: 'Contact | Telesto Motors',
     description:
       'Stel je vraag of plan direct een vrijblijvende kennismaking. Reactie binnen één werkdag.',
-    images: ['/images/contact/hero.jpg'],
+    images: ['/images/contact/hero-audi-a6.webp'],
   },
   alternates: {
     canonical: 'https://telestomotors.nl/contact',
@@ -213,10 +213,10 @@ export default function ContactPage() {
       {/* ===== Hero banner (same parallax banner as the other pages) ===== */}
       <section className="relative flex min-h-[62svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
-          src="/images/contact/hero.jpg"
-          alt="Autoadviseur van Telesto Motors telefoneert naast een premium sedan in het warme avondlicht"
+          src="/images/contact/hero-audi-a6.webp"
+          alt="Achterkant van een Audi A6 met verlichte achterlichten bij zonsondergang"
           priority
-          className="object-cover object-[68%_center] md:object-center"
+          className="object-cover object-[52%_center] md:object-[center_26%]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
@@ -228,7 +228,6 @@ export default function ContactPage() {
               as="h1"
               eager
               lines={['Neem', 'contact op']}
-              lineClassNames={[undefined, 'text-bronze']}
               className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
             />
             <p

@@ -4,10 +4,16 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "./useInView";
 
-const SLIDES = [
-  { src: "/images/hero/hero-2.webp", alt: "Onafhankelijke autokeuring door Telesto" },
-  { src: "/images/hero/hero-3.jpg", alt: "Droomauto klaar voor overhandiging" },
-  { src: "/images/hero/hero-1.avif", alt: "Premium auto geselecteerd door Telesto" },
+// Desktop: `src` full-bleed achter de tekst.
+// Mobiel: `mobileSrc` vult de hele hero; staande versie (3:5) met de auto gecentreerd en
+// kleiner in beeld (achtergrond boven/onder aangevuld). `focus` = horizontale positie.
+// `topShade`: donker verloop bovenaan voor lichte foto's, zodat logo en menu leesbaar blijven.
+type Slide = { src: string; mobileSrc?: string; alt: string; focus: string; topShade?: boolean };
+
+const SLIDES: Slide[] = [
+  { src: "/images/hero/hero-bmw-x5-breed.webp", mobileSrc: "/images/hero/hero-bmw-x5-mobiel-lang.webp", alt: "Onafhankelijke autokeuring door Telesto", focus: "object-[50%_center]" },
+  { src: "/images/hero/hero-tesla-desktop.webp", mobileSrc: "/images/hero/hero-tesla-mobiel.webp", alt: "Droomauto klaar voor overhandiging", focus: "object-[50%_center]", topShade: true },
+  { src: "/images/hero/hero-mercedes-s-ver6.webp", mobileSrc: "/images/hero/hero-mercedes-s-mobiel-zoom.webp", alt: "Premium auto geselecteerd door Telesto", focus: "object-[50%_center]" },
 ];
 
 const INTERVAL = 5000;
@@ -58,14 +64,31 @@ export default function HeroSlider() {
             style={{ opacity: i === active ? 1 : 0 }}
             aria-hidden={i === active ? undefined : true}
           >
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className="object-cover"
-            />
+            {/* mobiel */}
+            <div className="absolute inset-0 md:hidden">
+              <Image
+                src={slide.mobileSrc ?? slide.src}
+                alt={slide.alt}
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className={`object-cover ${slide.focus}`}
+              />
+            </div>
+            {/* desktop */}
+            <div className="absolute inset-0 hidden md:block">
+              <Image
+                src={slide.src}
+                alt=""
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+            {slide.topShade && (
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/40 to-transparent md:h-56" />
+            )}
           </div>
         ),
       )}

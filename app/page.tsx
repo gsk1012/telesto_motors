@@ -19,18 +19,21 @@ export default function Home() {
       <StickyNav />
 
       {/* ===== Hero ===== */}
-      <section className="relative flex min-h-[62svh] w-full items-center overflow-hidden md:min-h-[88svh] md:items-start">
+      <section className="relative flex min-h-[72svh] w-full items-center overflow-hidden bg-[#191D23] md:min-h-[88svh] md:items-start md:bg-transparent">
         <HeroSlider />
+        {/* mobiel: extra donkere laag zodat de kop over de foto leesbaar blijft */}
+        <div className="absolute inset-0 bg-black/45 md:hidden" />
         {/* scrims — licht gehouden zodat de hero helder blijft, net genoeg voor leesbare tekst */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/5 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pt-16 md:pt-32 lg:pt-40">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pt-24 pb-6 md:pt-32 md:pb-0 lg:pt-40">
           <div className="max-w-3xl">
             <SplitHeading
               as="h1"
               lines={['De plek waar jouw', 'droomauto werkelijkheid wordt']}
-              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              lineClassName="[text-wrap:balance]"
+              className="font-sans text-[clamp(2.25rem,10.6vw,2.5rem)]/[1.5] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
             />
 
             <div className="animate-fade-up mt-8" style={{ animationDelay: '0.2s' }}>

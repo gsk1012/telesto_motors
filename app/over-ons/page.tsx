@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       'Sinds 2008 het onafhankelijke autoadviesbureau dat altijd aan jouw kant staat. Geen voorraad, geen dealer: alleen jouw belang.',
     images: [
       {
-        url: '/images/over-ons/hero-street.jpg',
+        url: '/images/over-ons/hero-bmw-x7-hd.webp',
         width: 2000,
         height: 1125,
         alt: 'Telesto Motors, over ons',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Over ons | Telesto Motors',
     description: 'Sinds 2008 het onafhankelijke autoadviesbureau dat altijd aan jouw kant staat.',
-    images: ['/images/over-ons/hero-street.jpg'],
+    images: ['/images/over-ons/hero-bmw-x7-hd.webp'],
   },
   alternates: {
     canonical: 'https://telestomotors.nl/over-ons',
@@ -60,12 +60,12 @@ const TIMELINE = [
   {
     year: '2008',
     title: 'Waar het begon',
-    body: 'Wat startte als het helpen van vrienden en familie bij hun auto-aankoop, groeide uit tot Telesto Motors. De missie was toen al glashelder: mensen behoeden voor een miskoop en ze laten rijden in een auto die echt bij ze past.',
+    body: 'Wat begon als het helpen van vrienden en familie bij de aankoop, reparatie en het onderhoud van hun auto, groeide vanuit jarenlange ervaring als autotechnicus uit tot Telesto Motors. De missie was vanaf dag één helder: mensen behoeden voor een miskoop en ervoor zorgen dat zij rijden in een auto die écht bij hen past.',
   },
   {
     year: '2010 – 2018',
     title: 'Groei door vertrouwen',
-    body: 'Tevreden klanten brachten nieuwe klanten. Zonder dure reclame, puur op aanbeveling, groeide Telesto van particulieren naar ook ondernemers en kleine wagenparken.',
+    body: 'Tevreden klanten brachten nieuwe klanten. Zonder dure reclame, puur op aanbeveling, groeide Telesto van particulieren naar ook zakelijke klanten.',
   },
   {
     year: '2019',
@@ -141,10 +141,10 @@ export default function OverOnsPage() {
       {/* ===== Hero banner ===== */}
       <section className="relative flex min-h-[62svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
         <ParallaxImage
-          src="/images/over-ons/hero-street.jpg"
-          alt="Een premium sedan op een rustige Europese straat in het warme avondlicht"
+          src="/images/over-ons/hero-bmw-x7-hd.webp"
+          alt="Zwarte BMW X7 geparkeerd tussen dennenbomen in het zonlicht"
           priority
-          className="object-cover object-[72%_center] md:object-center"
+          className="object-cover object-[55%_center] md:object-center"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />

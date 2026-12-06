@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: '/images/plans/hero.jpg',
+        url: '/images/faq-showroom-hd.webp',
         width: 2560,
         height: 1429,
         alt: 'Telesto Motors, veelgestelde vragen',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Veelgestelde vragen | Telesto Motors',
     description: DESCRIPTION,
-    images: ['/images/plans/hero.jpg'],
+    images: ['/images/faq-showroom-hd.webp'],
   },
   alternates: {
     canonical: 'https://telestomotors.nl/veelgestelde-vragen',
@@ -84,16 +84,16 @@ export default function FaqPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero ===== */}
-      <section className="relative flex min-h-[52svh] w-full items-end overflow-hidden md:min-h-[62svh] md:items-center">
+      <section className="relative flex min-h-[60svh] w-full items-end overflow-hidden md:min-h-[76svh] md:items-center">
         <ParallaxImage
-          src="/images/plans/hero.jpg"
-          alt="Auto-adviseur in gesprek met een klant tussen premium auto's in het gouden avondlicht"
+          src="/images/faq-showroom-hd.webp"
+          alt="Donkere showroom met twee Audi's, gezien van achteren"
           priority
-          className="object-cover object-[62%_center] md:object-center"
+          className="object-cover object-[60%_center] md:object-[center_44%]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#14181E] via-transparent to-black/20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent" />
 
         <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 pt-32 md:pb-0 md:pt-24">
           <div className="max-w-2xl">

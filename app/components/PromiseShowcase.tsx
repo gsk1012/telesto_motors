@@ -24,8 +24,8 @@ type Promise = {
 const PROMISES: Promise[] = [
   {
     title: 'Onafhankelijk persoonlijk advies',
-    lead: 'De beste auto voor jou.',
-    body: 'Telesto staat klaar om je te helpen de perfecte auto te vinden die aansluit bij jouw wensen en behoeften. Of je nu op zoek bent naar een compacte stadsauto, een ruime gezinswagen, of een snelle sportauto, Telesto zorgt ervoor dat je keuze past bij jouw levensstijl, budget en voorkeuren.',
+    lead: 'De juiste auto begint met het juiste advies.',
+    body: 'Of je nu zoekt naar een compacte stadsauto, een ruime gezinswagen of een exclusieve sportauto, Telesto helpt je bij het maken van een slimme keuze. Onafhankelijk, deskundig en volledig afgestemd op jouw wensen, budget en levensstijl.',
     image: '/images/kenmerken/advies.webp',
     alt: 'Telesto-adviseur in gesprek met een tevreden klant bij een premium auto',
   },
@@ -45,8 +45,8 @@ const PROMISES: Promise[] = [
   },
   {
     title: 'Veelzijdig en flexibel',
-    lead: 'Altijd snel bereikbaar.',
-    body: 'Telesto biedt zowel online ondersteuning als persoonlijke hulp, waardoor je snel en efficiënt geholpen wordt. Of het nu via een video-afspraak is of een bezoek langs, wij passen ons aan jouw tempo aan.',
+    lead: 'Persoonlijke begeleiding, zonder gedoe.',
+    body: 'Een auto kopen moet eenvoudig en prettig zijn. Daarom passen wij ons aan jouw wensen aan. Van een snelle online afspraak tot begeleiding op locatie: jij kiest de manier, wij zorgen voor het advies.',
     image: '/images/kenmerken/veelzijdig.webp',
     alt: 'Persoon die auto-advertenties bekijkt op een telefoon, met koffie en sleutels op tafel',
   },

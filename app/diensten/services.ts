@@ -18,6 +18,8 @@ export interface Service {
   title: string
   shortBody: string
   image: string
+  /** Optional wide banner for the detail-page hero; falls back to `image` (also used for cards) */
+  heroImage?: string
   /* Detail page */
   /** Hero h1 split over two lines; the last line renders in bronze. */
   heroLines: string[]
@@ -141,12 +143,13 @@ export const SERVICES: Service[] = [
     title: 'Prijsonderhandeling',
     shortBody:
       'Wij onderhandelen namens jou de scherpste prijs en voorwaarden. Jij profiteert van onze kennis van de markt.',
-    image: '/images/car-3.webp',
+    image: '/images/kenmerken/prijsonderhandeling-kaart.webp',
+    heroImage: '/images/kenmerken/prijsonderhandeling-banner-v2.webp',
     heroLines: ['Prijs-', 'onderhandeling'],
     tagline:
       'Nooit meer betalen dan een auto waard is. Zo zetten we onze marktkennis in voor de scherpste deal.',
-    detailImage: '/images/kenmerken/beste-deal.webp',
-    detailImageAlt: 'De autosleutel wordt overhandigd boven de motorkap van een auto',
+    detailImage: '/images/kenmerken/prijsonderhandeling.webp',
+    detailImageAlt: 'Close-up van een gepolijste lichtmetalen velg op een donkerblauwe BMW',
     headline: ['De vraagprijs is', 'zelden de echte prijs'],
     intro:
       'Wie de markt kent, de zwakke plekken van een auto ziet en weet hoe een verkoper denkt, betaalt structureel minder. Die kennis zetten we volledig in jouw belang in.',
