@@ -22,9 +22,12 @@ interface SplitHeadingProps {
    * Handig voor koppen die op mobiel al bij het laden zichtbaar zijn, zodat de
    * animatie meteen speelt in plaats van op scroll te wachten. */
   eager?: boolean
+  /** Woorden die een eigen class krijgen (bv. een goudverloop), exact zoals ze in `lines` staan. */
+  highlightWords?: string[]
+  highlightClassName?: string
 }
 
-export default function SplitHeading({ lines, as: Tag = 'h2', className = '', lineClassName = '', lineClassNames, revealed, eager = false }: SplitHeadingProps) {
+export default function SplitHeading({ lines, as: Tag = 'h2', className = '', lineClassName = '', lineClassNames, revealed, eager = false, highlightWords, highlightClassName = '' }: SplitHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null)
   const [ownVisible, setOwnVisible] = useState(false)
   const visible = revealed ?? ownVisible
@@ -57,7 +60,7 @@ export default function SplitHeading({ lines, as: Tag = 'h2', className = '', li
             return (
               <span
                 key={wi}
-                className="inline-block"
+                className={`inline-block ${highlightWords?.includes(word) ? highlightClassName : ''}`}
                 style={{
                   opacity: visible ? 1 : 0,
                   transform: visible ? 'translateY(0)' : 'translateY(100%)',
