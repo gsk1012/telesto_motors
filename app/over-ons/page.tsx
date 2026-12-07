@@ -139,7 +139,7 @@ export default function OverOnsPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero banner ===== */}
-      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center ls:min-h-[100svh] ls:items-end">
         <ParallaxImage
           src="/images/over-ons/hero-bmw-x7-hd.webp"
           alt="Zwarte BMW X7 geparkeerd tussen dennenbomen in het zonlicht"
@@ -150,24 +150,24 @@ export default function OverOnsPage() {
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0 ls:pb-20 ls:pt-24">
           <div className="max-w-2xl">
             <SplitHeading
               as="h1"
               eager
-              lines={['Over Telesto', 'Motors']}
+              lines={['Over Ons', 'Telesto']}
               lineClassNames={[undefined, 'text-bronze']}
-              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3] ls:text-3xl/[1.25]"
             />
             <p
-              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg ls:mt-3 ls:text-base"
               style={{ animationDelay: '0.2s' }}
             >
               Sinds 2008 het onafhankelijke autoadviesbureau dat altijd aan jouw kant staat.
               Geen voorraad, geen dealer: alleen jouw belang.
             </p>
             <div
-              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4"
+              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 ls:mt-5"
               style={{ animationDelay: '0.32s' }}
             >
               <a
@@ -265,15 +265,18 @@ export default function OverOnsPage() {
       <ValuesStage />
 
       {/* ===== Ons verhaal (full-bleed split, flush image right) ===== */}
-      <section className="overflow-hidden bg-cream text-ink">
-        <div className="grid items-stretch lg:grid-cols-2">
-          <div className="order-2 px-6 py-16 sm:py-20 lg:order-1 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20">
+      {/* Liggend (ls): tekst links, de (staande) foto rechts als schermhoog paneel dat
+          meeschuift (sticky), i.p.v. een foto van anderhalf scherm hoog boven de tekst.
+          overflow-clip i.p.v. hidden, want overflow-hidden breekt sticky. */}
+      <section className="overflow-hidden bg-cream text-ink ls:overflow-clip">
+        <div className="grid items-stretch lg:grid-cols-2 ls:grid-cols-2">
+          <div className="order-2 px-6 py-16 sm:py-20 lg:order-1 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20 ls:order-1 ls:py-12">
             <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
               Ons verhaal
             </p>
             <SplitHeading
               lines={['Gegroeid op', 'aanbeveling']}
-              className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-ink sm:text-5xl/[1.3]"
+              className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-ink sm:text-5xl/[1.3] ls:text-3xl/[1.25]"
             />
             <p className="animate-on-scroll mt-5 max-w-md text-lg leading-relaxed text-ink/65" data-delay="0.1s">
               Telesto Motors begon niet met een reclamecampagne, maar met één tevreden klant die het
@@ -306,13 +309,13 @@ export default function OverOnsPage() {
             </ol>
           </div>
 
-          <div className="relative order-1 aspect-[4/3] w-full lg:order-2 lg:aspect-auto lg:min-h-[640px]">
+          <div className="relative order-1 aspect-[4/3] w-full lg:order-2 lg:aspect-auto lg:min-h-[640px] ls:sticky ls:top-16 ls:order-2 ls:aspect-auto ls:h-[calc(100svh-4rem)] ls:self-start">
             <Image
-              src="/images/over-ons/moment.jpg"
-              alt="Een tevreden klant bij de open deur van haar nieuwe auto, met de sleutel in de hand"
+              src="/images/faq-showroom-hd.webp"
+              alt="Donkere showroom met twee Audi's, gezien van achteren"
               fill
-              className="object-cover object-[50%_22%] lg:object-center"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[50%_62%] lg:object-center"
+              sizes="(min-width: 1024px) 50vw, (orientation: landscape) and (max-height: 500px) 50vw, 100vw"
             />
           </div>
         </div>

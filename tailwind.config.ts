@@ -22,6 +22,13 @@ const config: Config = {
       maxWidth: {
         container: "1500px",
       },
+      screens: {
+        // `ls:` = telefoon in liggende stand: breed maar hooguit ~500px hoog.
+        // Raw screens komen ná sm/md in de CSS, dus `ls:` wint van `md:`.
+        // Begrensd tot <1024px zodat de desktop-layout (lg) er nooit onder valt.
+        // Let op: met een object-screen werken `max-*`/`min-[..]`-varianten niet.
+        ls: { raw: "(orientation: landscape) and (max-height: 500px) and (max-width: 1023px)" },
+      },
     },
   },
   plugins: [],

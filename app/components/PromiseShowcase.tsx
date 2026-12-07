@@ -145,30 +145,33 @@ export default function PromiseShowcase() {
                       isActive ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
-                    <div className="pb-14 sm:pb-20">
+                    {/* Liggend (ls): foto en tekst naast elkaar, anders is de foto hoger dan het scherm. */}
+                    <div className="pb-14 sm:pb-20 ls:grid ls:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ls:items-center ls:gap-8 ls:pb-10">
                       {/* Mobiel: rechte foto boven de tekst, volle breedte. */}
-                      <div className="relative mb-6 aspect-[4/3] w-full overflow-hidden shadow-2xl shadow-black/50 lg:hidden">
+                      <div className="relative mb-6 aspect-[4/3] w-full overflow-hidden shadow-2xl shadow-black/50 lg:hidden ls:mb-0">
                         <Image
                           src={p.image}
                           alt={p.alt}
                           fill
-                          sizes="100vw"
+                          sizes="(orientation: landscape) and (max-height: 500px) 40vw, 100vw"
                           className="object-cover"
                         />
                       </div>
-                      <p
-                        key={isActive ? 'open' : 'closed'}
-                        className={`max-w-xl text-[1.0625rem] leading-relaxed text-white/70 ${isActive ? 'animate-fade-up-slow' : ''}`}
-                      >
-                        <span className="font-semibold text-white">{p.lead} </span>
-                        {p.body}
-                      </p>
-                      <a
-                        href="#contact"
-                        className="btn-gold btn-label mt-4 inline-flex w-fit items-center justify-center rounded-full px-6 py-3 text-sm font-semibold"
-                      >
-                        Plan een gesprek
-                      </a>
+                      <div>
+                        <p
+                          key={isActive ? 'open' : 'closed'}
+                          className={`max-w-xl text-[1.0625rem] leading-relaxed text-white/70 ls:text-base ${isActive ? 'animate-fade-up-slow' : ''}`}
+                        >
+                          <span className="font-semibold text-white">{p.lead} </span>
+                          {p.body}
+                        </p>
+                        <a
+                          href="#contact"
+                          className="btn-gold btn-label mt-4 inline-flex w-fit items-center justify-center rounded-full px-6 py-3 text-sm font-semibold"
+                        >
+                          Plan een gesprek
+                        </a>
+                      </div>
                     </div>
                   </div>
 

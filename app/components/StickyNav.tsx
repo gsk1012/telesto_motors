@@ -53,7 +53,7 @@ export default function StickyNav({
       <nav
         className={`relative mx-auto flex max-w-container items-center justify-between px-6 transition-[padding] duration-300 ease-out lg:px-8 ${
           scrolled ? 'py-5 lg:py-8' : 'py-7 lg:py-11'
-        }`}
+        } ls:py-2`}
       >
         {/* LINKS (desktop): MENU-op-hover + snelkoppelingen, zoals de referentie */}
         <div className="hidden items-center gap-2 lg:flex">
@@ -90,7 +90,7 @@ export default function StickyNav({
             decoding="async"
             className={`w-auto transition-[height] duration-300 ease-out ${
               scrolled ? 'h-20' : 'h-24'
-            }`}
+            } ls:h-12`}
           />
         </a>
 

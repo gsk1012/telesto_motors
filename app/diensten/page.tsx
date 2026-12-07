@@ -104,7 +104,7 @@ export default function DienstenPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero (full-height parallax photo, copy weighted to the left) ===== */}
-      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center ls:min-h-[100svh] ls:items-end">
         <ParallaxImage
           src="/images/diensten/hero-bmw-m.webp"
           alt="Drie BMW's in een donkere studio met blauwe en rode rook, geselecteerd door Telesto Motors"
@@ -115,22 +115,22 @@ export default function DienstenPage() {
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0 ls:pb-20 ls:pt-24">
           <div className="max-w-2xl">
             <SplitHeading
               as="h1"
               lines={['Alles voor jouw', 'auto-aankoop']}
-              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3] ls:text-3xl/[1.25]"
             />
             <p
-              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg ls:mt-3 ls:text-base"
               style={{ animationDelay: '0.2s' }}
             >
               Wij verzorgen het hele traject, van advies tot sleutelovergave. Onafhankelijk,
               persoonlijk en zonder merkbinding: we kijken alleen naar wat voor jou de beste keuze is.
             </p>
             <div
-              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4"
+              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 ls:mt-5"
               style={{ animationDelay: '0.32s' }}
             >
               <a
@@ -196,17 +196,20 @@ export default function DienstenPage() {
       </section>
 
       {/* ===== Journey (full-bleed split: flush image, no radius) ===== */}
-      <section className="overflow-hidden bg-cream text-ink">
-        <div className="grid items-stretch lg:grid-cols-2">
-          <div className="order-2 px-6 py-16 sm:py-20 lg:order-1 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20">
+      {/* Liggend (ls): tekst links, de (staande) foto rechts als schermhoog paneel dat
+          meeschuift (sticky), i.p.v. een foto van anderhalf scherm hoog boven de tekst.
+          overflow-clip i.p.v. hidden, want overflow-hidden breekt sticky. */}
+      <section className="overflow-hidden bg-cream text-ink ls:overflow-clip">
+        <div className="grid items-stretch lg:grid-cols-2 ls:grid-cols-2">
+          <div className="order-2 px-6 py-16 sm:py-20 lg:order-1 lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pl-14 lg:pr-12 xl:pl-20 ls:order-1 ls:py-12">
             <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
               Zo werkt het
             </p>
             <SplitHeading
               lines={['Van eerste gesprek', 'tot de sleutels']}
-              className="mt-3 font-serif text-4xl/[1.3] font-light text-ink sm:text-5xl/[1.3]"
+              className="mt-3 font-serif text-4xl/[1.3] font-light text-ink sm:text-5xl/[1.3] ls:text-3xl/[1.25]"
             />
-            <p className="animate-on-scroll mt-5 max-w-md text-lg leading-relaxed text-ink/65" data-delay="0.1s">
+            <p className="animate-on-scroll mt-6 max-w-2xl text-lg/relaxed text-ink/65 [text-wrap:pretty] lg:text-xl/relaxed" data-delay="0.1s">
               Welke dienst je ook kiest, de aanpak volgt dezelfde vier stappen. Je weet altijd
               waar we staan en wat de volgende stap is.
             </p>
@@ -215,35 +218,40 @@ export default function DienstenPage() {
               {JOURNEY.map((step, i) => (
                 <li
                   key={step.title}
-                  className="animate-on-scroll relative flex gap-5 pb-8 last:pb-0"
+                  className="animate-on-scroll relative flex gap-5 pb-8 last:pb-0 lg:gap-7 lg:pb-8"
                   data-delay={`${0.15 + i * 0.1}s`}
                 >
                   {i < JOURNEY.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-[1.375rem] top-11 h-[calc(100%-2.75rem)] w-px bg-bronze/25"
+                      className="absolute left-[1.375rem] top-11 h-[calc(100%-2.75rem)] w-px bg-bronze/25 lg:left-[1.625rem] lg:top-[3.25rem] lg:h-[calc(100%-3.25rem)]"
                     />
                   )}
-                  <span className="relative z-10 flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#EDE3DC] font-serif text-lg font-semibold text-bronze-dark ring-1 ring-bronze/25">
+                  <span className="relative z-10 flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#EDE3DC] font-serif text-lg font-semibold lg:h-[3.25rem] lg:w-[3.25rem] lg:text-xl text-bronze-dark ring-1 ring-bronze/25">
                     {i + 1}
                   </span>
-                  <div className="pt-1.5">
-                    <h3 className="text-xl font-light text-ink">{step.title}</h3>
-                    <p className="mt-2 max-w-md leading-relaxed text-ink/65">{step.body}</p>
+                  <div className="pt-1.5 lg:pt-2">
+                    <h3 className="text-xl font-light text-ink lg:text-2xl">{step.title}</h3>
+                    <p className="mt-2 max-w-xl leading-relaxed text-ink/65 lg:text-lg/relaxed">{step.body}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
 
-          <div className="relative order-1 aspect-[4/3] w-full lg:order-2 lg:aspect-auto lg:min-h-[600px]">
-            <Image
-              src="/images/plans/band.jpg"
-              alt="Adviseur overhandigt de autosleutels aan een tevreden klant bij haar auto"
-              fill
-              className="object-cover object-center"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
+          <div className="relative order-1 aspect-[4/5] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[600px] ls:sticky ls:top-16 ls:order-2 ls:aspect-auto ls:h-[calc(100svh-4rem)] ls:self-start">
+            {/* Staande foto in een bredere kolom: volledig tonen (uitgezoomd). De foto
+                zit tegen de rechterrand en de kolom loopt links in een fade over in de
+                crème achtergrond (mobiel: aan beide kanten). */}
+            <div className="absolute inset-y-0 left-1/2 aspect-[700/1247] h-full max-w-none -translate-x-1/2 [-webkit-mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] lg:left-auto lg:right-0 lg:translate-x-0 lg:[-webkit-mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)] ls:left-auto ls:right-0 ls:translate-x-0 ls:[-webkit-mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)] ls:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)]">
+              <Image
+                src="/images/diensten/audi-rs6-staand.jpg"
+                alt="Close-up van de voorkant van een grijze Audi RS6 met koplamp en grille in een showroom"
+                fill
+                className="object-cover object-center"
+                sizes="(min-width: 1024px) 50vw, (orientation: landscape) and (max-height: 500px) 50vw, 100vw"
+              />
+            </div>
           </div>
         </div>
       </section>

@@ -19,24 +19,26 @@ export default function Home() {
       <StickyNav />
 
       {/* ===== Hero ===== */}
-      <section className="relative flex min-h-[82svh] w-full items-center overflow-hidden bg-[#191D23] md:min-h-[88svh] md:items-start md:bg-transparent">
+      <section className="relative flex min-h-[82svh] w-full items-center overflow-hidden bg-[#191D23] md:min-h-[88svh] md:items-start md:bg-transparent ls:min-h-[100svh] ls:items-end">
         <HeroSlider />
         {/* mobiel: extra donkere laag zodat de kop over de foto leesbaar blijft */}
-        <div className="absolute inset-0 bg-black/45 md:hidden" />
+        <div className="absolute inset-0 bg-black/45 md:hidden ls:hidden" />
+        {/* liggend: tekst staat linksonder op de brede foto, dus daar verdonkeren */}
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-tr from-black/70 via-black/30 to-transparent ls:block" />
         {/* scrims — licht gehouden zodat de hero helder blijft, net genoeg voor leesbare tekst */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/5 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pt-24 pb-6 md:pt-32 md:pb-0 lg:pt-40">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pt-24 pb-6 md:pt-32 md:pb-0 lg:pt-40 ls:pb-20 ls:pt-24">
           <div className="max-w-3xl">
             <SplitHeading
               as="h1"
               lines={['De plek waar jouw', 'droomauto werkelijkheid wordt']}
               lineClassName="[text-wrap:balance]"
-              className="font-sans text-[clamp(2.25rem,10.6vw,2.5rem)]/[1.5] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              className="font-sans text-[clamp(2.25rem,10.6vw,2.5rem)]/[1.5] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3] ls:text-[2rem]/[1.3]"
             />
 
-            <div className="animate-fade-up mt-8" style={{ animationDelay: '0.2s' }}>
+            <div className="animate-fade-up mt-8 ls:mt-6" style={{ animationDelay: '0.2s' }}>
               <Link
                 href="#diensten"
                 className="btn-gold btn-label inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-medium tracking-wide"
@@ -92,7 +94,7 @@ export default function Home() {
               <Link
                 key={d.slug}
                 href={`/diensten/${d.slug}`}
-                className="animate-on-scroll group relative block h-[26rem] overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-[30rem]"
+                className="animate-on-scroll group relative block h-[26rem] overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-[30rem] ls:h-[21rem]"
                 data-delay={`${0.1 + i * 0.12}s`}
               >
                 <Image
@@ -104,8 +106,9 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-black/40" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-7">
-                  <h3 className="font-serif text-2xl font-medium leading-tight text-white sm:text-3xl">
+                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-7 ls:p-5">
+                  {/* md: drie smalle kolommen, dus lange woorden (PRIJSONDERHANDELING) afbreken */}
+                  <h3 className="font-serif text-2xl font-medium leading-tight text-white sm:text-3xl md:hyphens-auto md:break-words ls:text-xl">
                     {d.title}
                   </h3>
                   <span className="mt-3 block h-0.5 w-12 bg-bronze" />

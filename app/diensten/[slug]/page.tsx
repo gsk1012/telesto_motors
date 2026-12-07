@@ -131,7 +131,7 @@ export default async function ServicePage({
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero banner (same parallax banner as the other pages) ===== */}
-      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center ls:min-h-[100svh] ls:items-end">
         <ParallaxImage
           src={service.heroImage ?? service.image}
           alt={`Telesto Motors, ${service.title}`}
@@ -142,9 +142,9 @@ export default async function ServicePage({
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0 ls:pb-20 ls:pt-24">
           <div className="max-w-2xl">
-            <nav aria-label="Kruimelpad" className="animate-fade-up mb-5" style={{ animationDelay: '0.02s' }}>
+            <nav aria-label="Kruimelpad" className="animate-fade-up mb-5 ls:mb-3" style={{ animationDelay: '0.02s' }}>
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <li>
                   <Link href="/" className="text-white/65 transition-colors hover:text-white">
@@ -176,16 +176,16 @@ export default async function ServicePage({
               lineClassNames={service.heroLines.map((_, i) =>
                 i === service.heroLines.length - 1 ? 'text-bronze' : undefined,
               )}
-              className="font-sans text-[2rem]/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              className="font-sans text-[2rem]/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3] ls:text-3xl/[1.25]"
             />
             <p
-              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg ls:mt-3 ls:text-base"
               style={{ animationDelay: '0.2s' }}
             >
               {service.tagline}
             </p>
             <div
-              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4"
+              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 ls:mt-5"
               style={{ animationDelay: '0.32s' }}
             >
               <a
@@ -214,22 +214,25 @@ export default async function ServicePage({
           style={{ background: 'radial-gradient(circle, rgba(166,132,99,0.14), transparent 68%)' }}
         />
 
-        <div className="relative z-10 mx-auto grid max-w-container items-stretch gap-14 px-6 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6 lg:self-center">
+        {/* Liggend (ls): tekst en foto naast elkaar; gestapeld werd de (staande) foto
+            anderhalf scherm hoog en zwaar bijgesneden. */}
+        <div className="relative z-10 mx-auto grid max-w-container items-stretch gap-14 px-6 lg:grid-cols-12 lg:gap-16 ls:grid-cols-2 ls:gap-8">
+          <div className="lg:col-span-6 lg:self-center ls:self-center">
             <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
               Wat houdt het in
             </p>
             <SplitHeading
               lines={service.headline}
-              className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3] lg:text-[2.75rem]/[1.3]"
+              lineClassName="ls:[text-wrap:balance]"
+              className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3] lg:text-[2.75rem]/[1.3] ls:text-3xl/[1.25]"
             />
             <p
-              className="animate-on-scroll mt-8 text-xl/[1.6] font-light text-white/90 [text-wrap:pretty] first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-serif first-letter:text-[4.5rem]/[0.8] first-letter:font-light first-letter:text-bronze sm:text-[1.375rem]/[1.6]"
+              className="animate-on-scroll mt-8 text-xl/[1.6] font-light text-white/90 [text-wrap:pretty] first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-serif first-letter:text-[4.5rem]/[0.8] first-letter:font-light first-letter:text-bronze sm:text-[1.375rem]/[1.6] ls:mt-6 ls:text-lg/[1.6] ls:first-letter:text-[3.75rem]/[0.8]"
               data-delay="0.1s"
             >
               {service.intro}
             </p>
-            <div className="animate-on-scroll mt-6 space-y-4 leading-relaxed text-white/60 [text-wrap:pretty]" data-delay="0.2s">
+            <div className="animate-on-scroll mt-6 space-y-4 leading-relaxed text-white/60 [text-wrap:pretty] ls:text-[0.9375rem]" data-delay="0.2s">
               {service.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -238,25 +241,25 @@ export default async function ServicePage({
 
           {/* Photo stretches to the text column height, so neither side leaves dead space */}
           <div className="flex flex-col lg:col-span-6">
-            <div className="animate-on-scroll relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] ring-1 ring-white/10 lg:ml-auto lg:aspect-auto lg:min-h-[400px] lg:w-[88%] lg:flex-1" data-delay="0.1s">
+            <div className="animate-on-scroll relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] ring-1 ring-white/10 lg:ml-auto lg:aspect-auto lg:min-h-[400px] lg:w-[88%] lg:flex-1 ls:aspect-square ls:rounded-3xl" data-delay="0.1s">
               <Image
                 src={service.detailImage}
                 alt={service.detailImageAlt}
                 fill
                 className="object-cover"
-                sizes="(min-width: 1024px) 45vw, 100vw"
+                sizes="(min-width: 1024px) 45vw, (orientation: landscape) and (max-height: 500px) 50vw, 100vw"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
             </div>
 
             {/* Frosted checklist hangs over the photo's lower edge */}
             <div
-              className="animate-on-scroll relative z-10 mx-4 -mt-28 rounded-3xl bg-[#22262E]/75 p-7 ring-1 ring-white/15 backdrop-blur-xl sm:mx-10 sm:-mt-32 sm:p-8 lg:mx-0 lg:-mt-40 lg:w-[72%]"
+              className="animate-on-scroll relative z-10 mx-4 -mt-28 rounded-3xl bg-[#22262E]/75 p-7 ring-1 ring-white/15 backdrop-blur-xl sm:mx-10 sm:-mt-32 sm:p-8 lg:mx-0 lg:-mt-40 lg:w-[72%] ls:mx-3 ls:-mt-24 ls:p-5"
               data-delay="0.3s"
               style={{ boxShadow: '0 30px 80px -30px rgba(0,0,0,0.7), inset 0 0 30px 0 rgba(166,132,99,0.12)' }}
             >
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-bronze">Waar we op letten</p>
-              <ul className="mt-5 space-y-4">
+              <ul className="mt-5 space-y-4 ls:mt-3 ls:space-y-2.5">
                 {service.points.map((point) => (
                   <li key={point} className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-white">
@@ -264,7 +267,7 @@ export default async function ServicePage({
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     </span>
-                    <span className="leading-relaxed text-white/85">{point}</span>
+                    <span className="leading-relaxed text-white/85 ls:text-[0.9375rem]">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -443,7 +446,7 @@ export default async function ServicePage({
               <Link
                 key={other.slug}
                 href={`/diensten/${other.slug}`}
-                className="animate-on-scroll group relative block h-56 overflow-hidden rounded-2xl sm:h-auto sm:aspect-[3/4]"
+                className="animate-on-scroll group relative block h-56 overflow-hidden rounded-2xl sm:h-auto sm:aspect-[3/4] ls:aspect-[4/3]"
                 data-delay={`${0.08 + i * 0.08}s`}
               >
                 <Image
@@ -451,7 +454,7 @@ export default async function ServicePage({
                   alt=""
                   fill
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
-                  sizes="(min-width: 1024px) 17vw, (min-width: 640px) 33vw, 50vw"
+                  sizes="(min-width: 1024px) 17vw, (orientation: landscape) and (max-height: 500px) 40vw, (min-width: 640px) 33vw, 50vw"
                 />
                 <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />

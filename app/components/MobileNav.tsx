@@ -96,18 +96,20 @@ export default function MobileNav({
             <div
               inert={!open}
               className={`fixed inset-y-0 right-0 z-50 overflow-hidden backdrop-blur-xl transition-[width] duration-[800ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none lg:hidden ${
-                open ? 'w-[min(80vw,20rem)]' : 'w-0'
+                open ? 'w-[min(80vw,20rem)] ls:w-[min(88vw,36rem)]' : 'w-0'
               }`}
               style={{ backgroundColor: 'rgba(17,17,17,0.92)' }}
             >
-              <div className="absolute inset-y-0 right-0 flex w-[min(80vw,20rem)] flex-col">
+              {/* Liggend (ls): breder paneel, links in twee kolommen en CTA + contact op één
+                  rij, zodat alles binnen ~340px hoogte past. Scrollt als vangnet. */}
+              <div className="absolute inset-y-0 right-0 flex w-[min(80vw,20rem)] flex-col overflow-y-auto overscroll-contain ls:w-[min(88vw,36rem)]">
                 {/* Header (mirrors the page nav so the toggle lines up with it) */}
-                <div className="flex items-center px-6 py-5">
-                  <img src="/images/telesto-logo-color.svg" alt="Telesto Motors" className="h-16 w-auto" />
+                <div className="flex items-center px-6 py-5 ls:py-2">
+                  <img src="/images/telesto-logo-color.svg" alt="Telesto Motors" className="h-16 w-auto ls:h-12" />
                 </div>
 
                 {/* Links */}
-                <nav className="mt-2 flex flex-col px-8">
+                <nav className="mt-2 flex flex-col px-8 ls:mt-1 ls:grid ls:grid-flow-col ls:grid-rows-3 ls:gap-x-10">
                   {links.map((item, i) => (
                     <a
                       key={item.label}
@@ -119,7 +121,7 @@ export default function MobileNav({
                         transitionTimingFunction: 'cubic-bezier(0.22,1,0.36,1)',
                         transitionDelay: open ? `${250 + i * 130}ms, ${250 + i * 130}ms, 0ms` : '0ms',
                       }}
-                      className={`border-b border-white/10 py-4 text-lg font-medium uppercase tracking-wide text-white/75 hover:text-bronze last:border-0 motion-reduce:transition-none ${
+                      className={`border-b border-white/10 py-4 text-lg font-medium uppercase tracking-wide text-white/75 hover:text-bronze last:border-0 motion-reduce:transition-none ls:py-3 ls:text-base ls:[&:nth-child(3n)]:border-0 ${
                         open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
                       }`}
                     >
@@ -131,18 +133,18 @@ export default function MobileNav({
                 {/* CTA + contact/socials */}
                 <div
                   style={{ transitionDelay: open ? `${250 + links.length * 130}ms` : '0ms' }}
-                  className={`mt-auto px-6 pb-10 transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  className={`mt-auto px-6 pb-10 transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ls:flex ls:items-center ls:gap-6 ls:px-8 ls:pb-5 ls:pt-4 ${
                     open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
                   }`}
                 >
                   <a
                     href={ctaHref}
                     onClick={closeMenu}
-                    className="btn-gold btn-label block rounded-full px-6 py-3.5 text-center text-base font-semibold"
+                    className="btn-gold btn-label block rounded-full px-6 py-3.5 text-center text-base font-semibold ls:flex-none ls:py-3"
                   >
                     Afspraak maken
                   </a>
-                  <div className="mt-6 flex items-center justify-between">
+                  <div className="mt-6 flex items-center justify-between ls:mt-0 ls:flex-1">
                     <a
                       href={PHONE_HREF}
                       className="flex items-center gap-2 text-sm font-semibold text-white/80 transition-colors duration-300 ease-out hover:text-white"
@@ -171,7 +173,7 @@ export default function MobileNav({
               onClick={open ? closeMenu : openMenu}
               aria-label={open ? 'Menu sluiten' : 'Menu openen'}
               aria-expanded={open}
-              className="fixed right-6 top-8 z-[60] flex h-10 w-10 items-center justify-center text-white lg:hidden"
+              className="fixed right-6 top-8 z-[60] flex h-10 w-10 items-center justify-center text-white lg:hidden ls:top-3"
             >
               <BurgerBars open={open} />
             </button>

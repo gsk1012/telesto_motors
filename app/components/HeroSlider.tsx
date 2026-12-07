@@ -8,12 +8,14 @@ import { useInView } from "./useInView";
 // Mobiel: `mobileSrc` vult de hele hero; staande versie (ca. 1:1,85) met de auto gecentreerd en
 // kleiner in beeld (achtergrond boven/onder aangevuld). `focus` = horizontale positie.
 // `topShade`: donker verloop bovenaan voor lichte foto's, zodat logo en menu leesbaar blijven.
-type Slide = { src: string; mobileSrc?: string; alt: string; focus: string; topShade?: boolean };
+// `desktopFocus`: positie van de brede foto (standaard gecentreerd).
+type Slide = { src: string; mobileSrc?: string; alt: string; focus: string; desktopFocus?: string; topShade?: boolean };
 
 const SLIDES: Slide[] = [
   { src: "/images/hero/hero-bmw-x5-breed.webp", mobileSrc: "/images/hero/hero-bmw-x5-m.webp", alt: "Onafhankelijke autokeuring door Telesto", focus: "object-[50%_center]" },
   { src: "/images/hero/hero-tesla-desktop.webp", mobileSrc: "/images/hero/hero-tesla-m.webp", alt: "Droomauto klaar voor overhandiging", focus: "object-[50%_center]", topShade: true },
   { src: "/images/hero/hero-mercedes-s-ver6.webp", mobileSrc: "/images/hero/hero-mercedes-s-m.webp", alt: "Premium auto geselecteerd door Telesto", focus: "object-[50%_center]" },
+  { src: "/images/hero/hero-mercedes-s-klasse-zoom2.webp", mobileSrc: "/images/diensten/mercedes-s-klasse.jpg", alt: "Zwarte Mercedes-Benz S-Klasse van voren met verlichte koplampen", focus: "object-[50%_center]", desktopFocus: "object-right" },
 ];
 
 const INTERVAL = 5000;
@@ -64,8 +66,8 @@ export default function HeroSlider() {
             style={{ opacity: i === active ? 1 : 0 }}
             aria-hidden={i === active ? undefined : true}
           >
-            {/* mobiel */}
-            <div className="absolute inset-0 md:hidden">
+            {/* mobiel (staand) */}
+            <div className="absolute inset-0 md:hidden ls:hidden">
               <Image
                 src={slide.mobileSrc ?? slide.src}
                 alt={slide.alt}
@@ -75,15 +77,15 @@ export default function HeroSlider() {
                 className={`object-cover ${slide.focus}`}
               />
             </div>
-            {/* desktop */}
-            <div className="absolute inset-0 hidden md:block">
+            {/* desktop, en telefoon liggend: brede foto past daar beter dan de staande */}
+            <div className="absolute inset-0 hidden md:block ls:block">
               <Image
                 src={slide.src}
                 alt=""
                 fill
                 priority={i === 0}
                 sizes="100vw"
-                className="object-cover object-center"
+                className={`object-cover ${slide.desktopFocus ?? "object-center"}`}
               />
             </div>
             {slide.topShade && (

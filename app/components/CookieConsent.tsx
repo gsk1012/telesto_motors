@@ -72,7 +72,7 @@ function Row({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-t border-white/10 py-3.5">
+    <div className="flex items-start justify-between gap-4 border-t border-white/10 py-3.5 ls:py-3">
       <div>
         <p className="text-sm font-semibold text-white">{title}</p>
         <p className="mt-1 text-[13px] leading-relaxed text-white/60">{body}</p>
@@ -174,11 +174,11 @@ export default function CookieConsent() {
         <div
           role="dialog"
           aria-label="Cookievoorkeuren"
-          className="fixed inset-x-4 bottom-4 z-[60] max-h-[calc(100svh-2rem)] overflow-y-auto rounded-2xl bg-[#22262E] p-5 text-white ring-1 ring-bronze/50 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[26rem] sm:p-6"
+          className="fixed inset-x-4 bottom-4 z-[60] max-h-[calc(100svh-2rem)] overflow-y-auto rounded-2xl bg-[#22262E] p-5 text-white ring-1 ring-bronze/50 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[26rem] sm:p-6 ls:inset-x-4 ls:bottom-3 ls:mx-auto ls:max-h-[calc(100svh-1.5rem)] ls:w-auto ls:max-w-3xl ls:px-5 ls:py-4"
           style={{ boxShadow: 'inset 0 0 26px 0 rgba(166,132,99,0.22), 0 24px 60px -12px rgba(0,0,0,0.55)' }}
         >
           <p className="font-serif text-lg font-light">Cookies</p>
-          <p className="mt-2 text-sm leading-relaxed text-white/70">
+          <p className="mt-2 text-sm leading-relaxed text-white/70 ls:mt-1">
             Wij gebruiken alleen wat nodig is, en met jouw toestemming ook cookies om de website te
             verbeteren en onze agenda te tonen. Je bepaalt zelf welke.{' '}
             <a href="/cookiebeleid" className="text-bronze underline-offset-2 hover:underline">
@@ -187,7 +187,8 @@ export default function CookieConsent() {
           </p>
 
           {details && (
-            <div className="mt-4">
+            // Liggend: categorieën naast elkaar, zodat de knoppen in beeld blijven.
+            <div className="mt-4 ls:mt-3 ls:grid ls:auto-cols-fr ls:grid-flow-col ls:gap-x-6">
               <Row title="Noodzakelijk" body="Nodig om de website te laten werken. Hier worden geen gegevens gevolgd.">
                 <Toggle checked disabled label="Noodzakelijke cookies (altijd aan)" />
               </Row>
@@ -216,12 +217,13 @@ export default function CookieConsent() {
             </div>
           )}
 
-          <div className="mt-5 flex flex-col gap-2.5">
+          {/* Liggend (ls): de knoppen naast elkaar, zodat de banner laag blijft. */}
+          <div className="mt-5 flex flex-col gap-2.5 ls:mt-3 ls:flex-row">
             {details ? (
               <button
                 type="button"
                 onClick={() => save(draft)}
-                className="btn-gold btn-label inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
+                className="btn-gold btn-label inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold ls:flex-1 ls:py-2.5"
               >
                 Keuze opslaan
               </button>
@@ -229,16 +231,16 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={() => save({ analytics: !!GA_ID, external: true })}
-                className="btn-gold btn-label inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
+                className="btn-gold btn-label inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold ls:flex-1 ls:py-2.5"
               >
                 Alles accepteren
               </button>
             )}
-            <div className="flex gap-2.5">
+            <div className={`flex gap-2.5 ${details ? 'ls:flex-1' : 'ls:flex-[2]'}`}>
               <button
                 type="button"
                 onClick={() => save({ analytics: false, external: false })}
-                className="btn-label inline-flex flex-1 items-center justify-center rounded-full px-4 py-3 text-sm font-semibold text-white/85 ring-1 ring-white/25 transition-colors hover:text-white hover:ring-white/60"
+                className="btn-label inline-flex flex-1 items-center justify-center rounded-full px-4 py-3 text-sm font-semibold text-white/85 ring-1 ring-white/25 transition-colors hover:text-white hover:ring-white/60 ls:whitespace-nowrap ls:px-3 ls:py-2.5"
               >
                 Alleen noodzakelijk
               </button>
@@ -249,7 +251,7 @@ export default function CookieConsent() {
                     setDraft(consent ?? { analytics: false, external: false })
                     setDetails(true)
                   }}
-                  className="btn-label inline-flex flex-1 items-center justify-center rounded-full px-4 py-3 text-sm font-semibold text-white/85 ring-1 ring-white/25 transition-colors hover:text-white hover:ring-white/60"
+                  className="btn-label inline-flex flex-1 items-center justify-center rounded-full px-4 py-3 text-sm font-semibold text-white/85 ring-1 ring-white/25 transition-colors hover:text-white hover:ring-white/60 ls:whitespace-nowrap ls:px-3 ls:py-2.5"
                 >
                   Voorkeuren
                 </button>

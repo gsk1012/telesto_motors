@@ -33,9 +33,9 @@ export const metadata: Metadata = {
       'Stel je vraag of plan direct een vrijblijvende kennismaking. Bellen, appen of mailen kan ook. Reactie binnen één werkdag.',
     images: [
       {
-        url: '/images/contact/hero-audi-a6.webp',
-        width: 2000,
-        height: 1116,
+        url: '/images/contact/hero-audi-rs.jpg',
+        width: 1280,
+        height: 720,
         alt: 'Telesto Motors — Contact',
       },
     ],
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: 'Contact | Telesto Motors',
     description:
       'Stel je vraag of plan direct een vrijblijvende kennismaking. Reactie binnen één werkdag.',
-    images: ['/images/contact/hero-audi-a6.webp'],
+    images: ['/images/contact/hero-audi-rs.jpg'],
   },
   alternates: {
     canonical: 'https://telestomotors.nl/contact',
@@ -211,34 +211,36 @@ export default function ContactPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="#formulier" />
 
       {/* ===== Hero banner (same parallax banner as the other pages) ===== */}
-      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center ls:min-h-[100svh] ls:items-end">
         <ParallaxImage
-          src="/images/contact/hero-audi-a6.webp"
-          alt="Achterkant van een Audi A6 met verlichte achterlichten bij zonsondergang"
+          src="/images/contact/hero-audi-rs.jpg"
+          alt="Zwarte Audi RS van dichtbij met oplichtende koplamp in een betonnen parkeergarage"
           priority
-          className="object-cover object-[52%_center] md:object-[center_26%]"
+          scale={1}
+          strength={0}
+          className="object-cover object-[65%_center] md:object-center"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0 ls:pb-20 ls:pt-24">
           <div className="max-w-2xl">
             <SplitHeading
               as="h1"
               eager
               lines={['Neem', 'contact op']}
-              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3] ls:text-3xl/[1.25]"
             />
             <p
-              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg ls:mt-3 ls:text-base"
               style={{ animationDelay: '0.2s' }}
             >
               Een vraag over je zoektocht of klaar om te beginnen? Je krijgt binnen één werkdag
               persoonlijk antwoord.
             </p>
             <div
-              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4"
+              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 ls:mt-5"
               style={{ animationDelay: '0.32s' }}
             >
               <a
@@ -295,29 +297,30 @@ export default function ContactPage() {
 
       {/* ===== Direct contact (full-bleed split, same language as "Wie wij zijn") ===== */}
       <section id="direct-contact" className="scroll-mt-24 overflow-hidden bg-[#191D23] text-white">
-        <div className="grid items-stretch lg:grid-cols-2">
+        {/* Liggend (ls): naast elkaar zoals op desktop; de foto rekt mee met de contactkolom. */}
+        <div className="grid items-stretch lg:grid-cols-2 ls:grid-cols-2">
           {/* Links: foto met de intro bovenin */}
-          <div className="relative min-h-[460px] w-full lg:min-h-[720px]">
+          <div className="relative min-h-[460px] w-full lg:min-h-[720px] ls:min-h-0">
             <Image
               src="/images/contact/bereikbaar.jpg"
               alt="Telefoon, autosleutel en een kop koffie op een bureau in warm avondlicht"
               fill
               className="object-cover"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 50vw, (orientation: landscape) and (max-height: 500px) 50vw, 100vw"
             />
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-b from-[#191D23] via-[#191D23]/55 to-[#191D23]/10"
             />
-            <div className="absolute inset-x-0 top-0 px-6 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pt-24 xl:px-20">
+            <div className="absolute inset-x-0 top-0 px-6 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pt-24 xl:px-20 ls:px-6 ls:pt-12">
               <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
                 Direct contact
               </p>
               <SplitHeading
                 lines={['Liever direct', 'contact?']}
-                className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3]"
+                className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3] ls:text-3xl/[1.25]"
               />
-              <p className="animate-on-scroll mt-5 max-w-md text-lg leading-relaxed text-white/75" data-delay="0.1s">
+              <p className="animate-on-scroll mt-5 max-w-md text-lg leading-relaxed text-white/75 ls:mt-3 ls:text-base" data-delay="0.1s">
                 Bellen, appen of mailen kan natuurlijk ook. Je krijgt altijd direct een adviseur
                 te spreken, geen keuzemenu.
               </p>
@@ -325,7 +328,7 @@ export default function ContactPage() {
           </div>
 
           {/* Rechts: alle contactinformatie */}
-          <div className="flex flex-col justify-center px-6 py-16 sm:py-20 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20 xl:pr-20">
+          <div className="flex flex-col justify-center px-6 py-16 sm:py-20 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20 xl:pr-20 ls:py-12">
             <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
               Neem contact op
             </p>

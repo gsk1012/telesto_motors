@@ -12,7 +12,9 @@ import SplitHeading from '../components/SplitHeading'
 
 const AUTO_MS = 6000
 
-const VALUES = [
+type Value = { title: string; lead: string; body: string; image: string; focus: string }
+
+const VALUES: Value[] = [
   {
     title: 'Onafhankelijk',
     lead: 'Wij zoeken in de hele markt.',
@@ -24,22 +26,22 @@ const VALUES = [
     title: 'Persoonlijk',
     lead: 'Eén vast aanspreekpunt.',
     body: 'Iemand die je situatie kent, je wensen onthoudt en gewoon bereikbaar is. Van de eerste vraag tot de sleutel in je hand.',
-    image: '/images/reviews/review-4.jpg',
-    focus: 'object-[55%_center] lg:object-[75%_center]',
+    image: '/images/over-ons/rs6-achterkant.jpg',
+    focus: 'object-[68%_center] lg:object-[center_40%]',
   },
   {
     title: 'Transparant',
     lead: 'Ook wat je liever niet hoort.',
     body: 'Past een auto niet bij je budget of rijgedrag, dan zeggen we dat eerlijk. Ook als dat betekent dat we verder zoeken.',
-    image: '/images/reviews/review-1.jpg',
-    focus: 'object-[35%_center] lg:object-[65%_center]',
+    image: '/images/contact/hero-audi-a6.webp',
+    focus: 'object-[40%_center] lg:object-[center_30%]',
   },
   {
     title: 'Specialist in EV & hybride',
     lead: 'Echte cijfers voor jouw ritten.',
     body: 'Laadgemak, actieradius, subsidies en de werkelijke kosten per kilometer. Zo kies je met cijfers, niet op gevoel.',
-    image: '/images/reviews/review-3.jpg',
-    focus: 'object-[58%_center] lg:object-[70%_center]',
+    image: '/images/over-ons/bmw-i3.jpg',
+    focus: 'object-[62%_center] lg:object-[center_45%]',
   },
 ]
 
@@ -78,21 +80,24 @@ export default function ValuesStage() {
               <Image src={v.image} alt="" fill sizes="100vw" className={`object-cover ${v.focus}`} />
             </div>
           ))}
-          <div aria-hidden="true" className="absolute inset-0 bg-footer/45 lg:bg-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-footer/45 lg:bg-transparent ls:bg-footer/60" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-footer/95 via-footer/60 to-footer/0 lg:via-footer/55" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-footer/70 via-transparent to-footer/60" />
 
           <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-container items-center px-6 pb-8 pt-20 lg:pb-10 lg:pt-24">
-            <div className="w-full max-w-xl">
-              <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
-                Onze waarden
-              </p>
-              <SplitHeading
-                lines={['Waar wij voor staan']}
-                className="mt-3 text-balance font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3]"
-              />
+            {/* Liggend (ls): kop links, waardenlijst rechts, zodat alles in één lage viewport past. */}
+            <div className="w-full max-w-xl ls:grid ls:max-w-none ls:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ls:items-center ls:gap-x-10">
+              <div>
+                <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze ls:text-base" data-delay="0s">
+                  Onze waarden
+                </p>
+                <SplitHeading
+                  lines={['Waar wij voor staan']}
+                  className="mt-3 text-balance font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3] ls:text-3xl/[1.25]"
+                />
+              </div>
 
-              <div className="relative mt-8 pl-6 sm:mt-12 sm:pl-8">
+              <div className="relative mt-8 pl-6 sm:mt-12 sm:pl-8 ls:mt-0 ls:pl-6">
                 <ol
                   onPointerLeave={(e) => {
                     if (e.pointerType === 'mouse') setPaused(false)
@@ -108,13 +113,13 @@ export default function ValuesStage() {
                           setActive(i)
                           setPaused(true)
                         }}
-                        className="relative pb-4 last:pb-0 sm:pb-5"
+                        className="relative pb-4 last:pb-0 sm:pb-5 ls:pb-3"
                       >
-                        <span aria-hidden="true" className="absolute inset-y-0 -left-6 w-px bg-white/15 sm:-left-8" />
+                        <span aria-hidden="true" className="absolute inset-y-0 -left-6 w-px bg-white/15 sm:-left-8 ls:-left-6" />
                         <span
                           key={on && !paused ? `run-${active}` : `static-${i}-${on}-${paused}`}
                           aria-hidden="true"
-                          className="absolute inset-y-0 -left-6 w-px origin-top bg-bronze sm:-left-8"
+                          className="absolute inset-y-0 -left-6 w-px origin-top bg-bronze sm:-left-8 ls:-left-6"
                           style={
                             on && !paused
                               ? { animation: `value-rail-fill ${AUTO_MS}ms linear forwards` }
@@ -128,7 +133,7 @@ export default function ValuesStage() {
                             onFocus={() => setPaused(true)}
                             onBlur={() => setPaused(false)}
                             aria-expanded={on}
-                            className={`flex w-full items-center justify-between gap-4 text-left font-sans text-2xl/[1.2] font-light uppercase tracking-[0.04em] transition-colors duration-500 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bronze sm:text-3xl/[1.2] lg:text-4xl/[1.2] ${
+                            className={`flex w-full items-center justify-between gap-4 text-left font-sans text-2xl/[1.2] font-light uppercase tracking-[0.04em] transition-colors duration-500 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bronze sm:text-3xl/[1.2] lg:text-4xl/[1.2] ls:text-xl/[1.2] ${
                               on ? 'text-white' : 'text-white/40 hover:text-white/70'
                             }`}
                           >
@@ -141,7 +146,7 @@ export default function ValuesStage() {
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               aria-hidden="true"
-                              className={`h-6 w-6 flex-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-8 sm:w-8 ${
+                              className={`h-6 w-6 flex-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-8 sm:w-8 ls:h-6 ls:w-6 ${
                                 on ? 'rotate-180 text-bronze' : 'rotate-0'
                               }`}
                             >
@@ -156,12 +161,12 @@ export default function ValuesStage() {
                         >
                           <div className="overflow-hidden">
                             <div
-                              className={`pb-1 pt-3 transition-opacity duration-500 motion-reduce:transition-none ${
+                              className={`pb-1 pt-3 ls:pt-2 transition-opacity duration-500 motion-reduce:transition-none ${
                                 on ? 'opacity-100 delay-200' : 'opacity-0'
                               }`}
                             >
-                              <p className="text-lg text-[#C9A87A] sm:text-xl">{v.lead}</p>
-                              <p className="mt-2 max-w-[46ch] text-base leading-relaxed text-white/75 sm:text-lg">{v.body}</p>
+                              <p className="text-lg text-[#C9A87A] sm:text-xl ls:text-base">{v.lead}</p>
+                              <p className="mt-2 max-w-[46ch] text-base leading-relaxed text-white/75 sm:text-lg ls:mt-1 ls:text-[0.9375rem]">{v.body}</p>
                             </div>
                           </div>
                         </div>

@@ -11,6 +11,9 @@ const AUTO_OPEN_DELAY = 1200
 // Onthoudt binnen de sessie dat we het al automatisch hebben getoond,
 // zodat het niet bij elke pagina-navigatie of refresh opnieuw opengaat.
 const AUTO_OPEN_KEY = 'wa-auto-opened'
+// Telefoon in liggende stand (= Tailwind `ls:`). Daar is het scherm te laag voor
+// een ongevraagde popup; die opent dan pas na een tik op de knop.
+const SHORT_LANDSCAPE = '(orientation: landscape) and (max-height: 500px) and (max-width: 1023px)'
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -100,6 +103,9 @@ export default function WhatsAppButton() {
 
     function onScroll() {
       if (window.scrollY > 4) {
+        // Liggend: niet automatisch openen. De listener blijft staan, zodat het
+        // venster alsnog verschijnt als de telefoon weer rechtop wordt gehouden.
+        if (window.matchMedia(SHORT_LANDSCAPE).matches) return
         openOnce()
         window.removeEventListener('scroll', onScroll)
       }
@@ -133,7 +139,7 @@ export default function WhatsAppButton() {
     <div
       ref={rootRef}
       inert={atBottom}
-      className={`pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      className={`pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 ls:bottom-4 ls:right-4 ls:flex-row transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         atBottom ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
       }`}
     >
@@ -142,13 +148,13 @@ export default function WhatsAppButton() {
         role="dialog"
         aria-label="WhatsApp chat"
         aria-hidden={!open}
-        className={`w-[320px] max-w-[calc(100vw-3rem)] origin-bottom-right overflow-hidden rounded-2xl bg-[#111b21] shadow-2xl ring-1 ring-white/10 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`w-[320px] max-w-[calc(100vw-3rem)] origin-bottom-right ls:max-w-[calc(100vw-7.5rem)] overflow-hidden rounded-2xl bg-[#111b21] shadow-2xl ring-1 ring-white/10 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           open
             ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
             : 'pointer-events-none translate-y-4 scale-95 opacity-0'
         }`}
       >
-          <div className="flex items-center gap-3 bg-[#005c4b] px-4 py-3.5">
+          <div className="flex items-center gap-3 bg-[#005c4b] px-4 py-3.5 ls:py-2.5">
             <div className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#25D366]">
               <WhatsAppIcon className="h-6 w-6" />
             </div>
@@ -168,7 +174,7 @@ export default function WhatsAppButton() {
             </button>
           </div>
 
-          <div className="bg-[#0b141a] px-4 py-4">
+          <div className="bg-[#0b141a] px-4 py-4 ls:py-3">
             <div className="max-w-[85%] rounded-lg rounded-tl-none bg-[#202c33] px-3 py-2.5 shadow">
               <p className="text-sm leading-relaxed text-white/90">
                 Hoi! 👋 Waarmee kunnen we je helpen? Stuur ons een bericht en we reageren zo snel mogelijk.

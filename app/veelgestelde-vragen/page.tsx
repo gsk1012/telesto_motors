@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: '/images/faq-showroom-hd.webp',
-        width: 2560,
-        height: 1429,
+        url: '/images/faq/hero-audi.jpg',
+        width: 1536,
+        height: 1024,
         alt: 'Telesto Motors, veelgestelde vragen',
       },
     ],
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Veelgestelde vragen | Telesto Motors',
     description: DESCRIPTION,
-    images: ['/images/faq-showroom-hd.webp'],
+    images: ['/images/faq/hero-audi.jpg'],
   },
   alternates: {
     canonical: 'https://telestomotors.nl/veelgestelde-vragen',
@@ -84,27 +84,27 @@ export default function FaqPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero ===== */}
-      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center ls:min-h-[100svh] ls:items-end">
         <ParallaxImage
-          src="/images/faq-showroom-hd.webp"
-          alt="Donkere showroom met twee Audi's, gezien van achteren"
+          src="/images/faq/hero-audi.jpg"
+          alt="Vier Audi's, waaronder een RS6 Avant en RS3, op een oprit tussen bomen in het zonlicht"
           priority
-          className="object-cover object-[60%_center] md:object-[center_44%]"
+          className="object-cover object-[60%_center] md:object-center"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 pt-32 md:pb-0 md:pt-24">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 pt-32 md:pb-0 md:pt-24 ls:pb-20 ls:pt-24">
           <div className="max-w-2xl">
             <SplitHeading
               as="h1"
               eager
               lines={['Veelgestelde', 'vragen']}
-              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3] ls:text-3xl/[1.25]"
             />
             <p
-              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg ls:mt-3 ls:text-base"
               style={{ animationDelay: '0.2s' }}
             >
               Alles over onze werkwijze, de pakketten, de keuring en de financiering. Staat je vraag er

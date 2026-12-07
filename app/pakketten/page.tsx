@@ -32,9 +32,9 @@ export const metadata: Metadata = {
       'Kies het pakket dat past bij jouw wensen: Telesto Elite, Deluxe of Excellent. Van onafhankelijk auto-advies tot volledig ontzorgd van A tot Z.',
     images: [
       {
-        url: '/images/plans/hero.jpg',
-        width: 2560,
-        height: 1429,
+        url: '/images/plans/hero-rs6.jpg',
+        width: 1559,
+        height: 1009,
         alt: 'Telesto Motors, pakketten en prijzen',
       },
     ],
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: 'Pakketten & Prijzen | Telesto Motors',
     description:
       'Kies het pakket dat past bij jouw wensen: Telesto Elite, Deluxe of Excellent.',
-    images: ['/images/plans/hero.jpg'],
+    images: ['/images/plans/hero-rs6.jpg'],
   },
   alternates: {
     canonical: 'https://telestomotors.nl/pakketten',
@@ -117,35 +117,35 @@ export default function PlansPage() {
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero (full-height parallax photo, copy weighted to the left) ===== */}
-      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center">
+      <section className="relative flex min-h-[82svh] w-full items-end overflow-hidden md:min-h-[88svh] md:items-center ls:min-h-[100svh] ls:items-end">
         <ParallaxImage
-          src="/images/plans/hero.jpg"
-          alt="Auto-adviseur in gesprek met een klant tussen premium auto's in het gouden avondlicht"
+          src="/images/plans/hero-rs6.jpg"
+          alt="Blauwe Audi RS6 Avant geparkeerd voor een modern glazen paviljoen in het zonlicht"
           priority
-          className="object-cover object-[62%_center] md:object-center"
+          className="object-cover object-[66%_center] md:object-center"
         />
         {/* scrims — identical to homepage */}
         <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
 
-        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0">
+        <div className="relative z-10 mx-auto w-full max-w-container px-6 pb-14 md:pb-0 ls:pb-20 ls:pt-24">
           <div className="max-w-2xl">
             <SplitHeading
               as="h1"
               lines={['Kies hoeveel we je', 'uit handen nemen']}
               lineClassName="[text-wrap:balance]"
-              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3]"
+              className="font-sans text-4xl/[1.3] font-light uppercase tracking-[0.04em] text-white sm:text-5xl/[1.3] lg:text-6xl/[1.3] ls:text-3xl/[1.25]"
             />
             <p
-              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+              className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg ls:mt-3 ls:text-base"
               style={{ animationDelay: '0.2s' }}
             >
               Drie pakketten: van gericht advies tot een aankoop die we volledig voor je regelen.
               Altijd onafhankelijk, altijd één vast aanspreekpunt.
             </p>
             <div
-              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4"
+              className="animate-fade-up mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 ls:mt-5"
               style={{ animationDelay: '0.32s' }}
             >
               <a
