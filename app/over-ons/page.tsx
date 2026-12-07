@@ -310,13 +310,27 @@ export default function OverOnsPage() {
           </div>
 
           <div className="relative order-1 aspect-[4/3] w-full lg:order-2 lg:aspect-auto lg:min-h-[640px] ls:sticky ls:top-16 ls:order-2 ls:aspect-auto ls:h-[calc(100svh-4rem)] ls:self-start">
-            <Image
-              src="/images/faq-showroom-hd.webp"
-              alt="Donkere showroom met twee Audi's, gezien van achteren"
-              fill
-              className="object-cover object-[50%_62%] lg:object-center"
-              sizes="(min-width: 1024px) 50vw, (orientation: landscape) and (max-height: 500px) 50vw, 100vw"
-            />
+            {/* Naast de tekst (lg / liggend): linkerrand loopt met een S-curve (smootherstep,
+                veel tussenstappen) in het crème over, zodat er geen grijze band ontstaat.
+                De bovenrand loopt op desktop zacht over in de donkere sectie erboven. */}
+            <div className="absolute inset-0 lg:[-webkit-mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.009)_1.8%,rgba(0,0,0,0.058)_3.6%,rgba(0,0,0,0.163)_5.4%,rgba(0,0,0,0.317)_7.2%,rgba(0,0,0,0.500)_9.0%,rgba(0,0,0,0.683)_10.8%,rgba(0,0,0,0.837)_12.6%,rgba(0,0,0,0.942)_14.4%,rgba(0,0,0,0.991)_16.2%,black_18%)] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.009)_1.8%,rgba(0,0,0,0.058)_3.6%,rgba(0,0,0,0.163)_5.4%,rgba(0,0,0,0.317)_7.2%,rgba(0,0,0,0.500)_9.0%,rgba(0,0,0,0.683)_10.8%,rgba(0,0,0,0.837)_12.6%,rgba(0,0,0,0.942)_14.4%,rgba(0,0,0,0.991)_16.2%,black_18%)] ls:[-webkit-mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.009)_1.8%,rgba(0,0,0,0.058)_3.6%,rgba(0,0,0,0.163)_5.4%,rgba(0,0,0,0.317)_7.2%,rgba(0,0,0,0.500)_9.0%,rgba(0,0,0,0.683)_10.8%,rgba(0,0,0,0.837)_12.6%,rgba(0,0,0,0.942)_14.4%,rgba(0,0,0,0.991)_16.2%,black_18%)] ls:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.009)_1.8%,rgba(0,0,0,0.058)_3.6%,rgba(0,0,0,0.163)_5.4%,rgba(0,0,0,0.317)_7.2%,rgba(0,0,0,0.500)_9.0%,rgba(0,0,0,0.683)_10.8%,rgba(0,0,0,0.837)_12.6%,rgba(0,0,0,0.942)_14.4%,rgba(0,0,0,0.991)_16.2%,black_18%)]">
+              <Image
+                src="/images/faq-showroom-hd.webp"
+                alt="Donkere showroom met twee Audi's, gezien van achteren"
+                fill
+                className="object-cover object-[50%_62%] lg:object-[68%_center] ls:object-[68%_center]"
+                sizes="(min-width: 1024px) 50vw, (orientation: landscape) and (max-height: 500px) 50vw, 100vw"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 hidden h-44 lg:block"
+                style={{
+                  // ease-out verloop (veel tussenstappen) zodat er geen zichtbare band ontstaat
+                  background:
+                    'linear-gradient(to bottom, rgb(20,24,30) 0%, rgba(20,24,30,0.86) 12%, rgba(20,24,30,0.66) 26%, rgba(20,24,30,0.45) 41%, rgba(20,24,30,0.27) 57%, rgba(20,24,30,0.13) 73%, rgba(20,24,30,0.04) 88%, rgba(20,24,30,0) 100%)',
+                }}
+              />
+            </div>
           </div>
         </div>
       </section>
