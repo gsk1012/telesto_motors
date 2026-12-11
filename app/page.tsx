@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "./diensten/services";
@@ -11,6 +12,27 @@ import HeroCinematic from "./components/HeroCinematic";
 import BrandsMarquee from "./components/BrandsMarquee";
 import SplitHeading from "./components/SplitHeading";
 import CredentialsBar from "./components/CredentialsBar";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "nl_NL",
+    url: "/",
+    siteName: "Telesto Motors",
+    title: "Onafhankelijk autoadvies & aankoopbegeleiding | Telesto Motors",
+    description:
+      "Telesto Motors is de onafhankelijke autoadviseur voor particulieren en ondernemers: auto zoeken, aankoopkeuring en prijsonderhandeling. Actief sinds 2008.",
+    images: [
+      {
+        url: "/images/og/home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Telesto Motors — Onafhankelijk auto-advies",
+      },
+    ],
+  },
+};
 
 export default function Home() {
   return (

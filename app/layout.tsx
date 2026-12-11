@@ -1,3 +1,4 @@
+import { SITE_URL } from './lib/site'
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -16,17 +17,19 @@ const openSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://telestomotors.nl"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Telesto Motors — Jouw droomauto, zonder gedoe",
+    default: "Onafhankelijk autoadvies & aankoopbegeleiding | Telesto Motors",
     template: "%s | Telesto Motors",
   },
   description:
-    "De onafhankelijke auto-adviseur die luistert naar jouw wensen. Onafhankelijk advies, technische keuring en prijsonderhandeling — actief sinds 2008.",
+    "Telesto Motors is de onafhankelijke autoadviseur voor particulieren en ondernemers: auto zoeken, aankoopkeuring en prijsonderhandeling. Actief sinds 2008.",
   keywords: [
-    "auto-adviseur",
+    "autoadviseur",
     "onafhankelijk auto-advies",
     "auto kopen Nederland",
+    "aankoopbegeleiding auto",
+    "aankoopkeuring auto",
     "technische keuring auto",
     "prijsonderhandeling auto",
     "auto begeleiding",
@@ -38,26 +41,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "https://telestomotors.nl",
     siteName: "Telesto Motors",
-    title: "Telesto Motors — Jouw droomauto, zonder gedoe",
+    title: "Onafhankelijk autoadvies & aankoopbegeleiding | Telesto Motors",
     description:
-      "De onafhankelijke auto-adviseur die luistert naar jouw wensen. Onafhankelijk advies, technische keuring en prijsonderhandeling — actief sinds 2008.",
+      "Telesto Motors is de onafhankelijke autoadviseur voor particulieren en ondernemers: auto zoeken, aankoopkeuring en prijsonderhandeling. Actief sinds 2008.",
     images: [
       {
-        url: "/images/hero-bmw.jpg",
-        width: 1376,
-        height: 768,
+        url: "/images/og/home.jpg",
+        width: 1200,
+        height: 630,
         alt: "Telesto Motors — Onafhankelijk auto-advies",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Telesto Motors — Jouw droomauto, zonder gedoe",
+    title: "Onafhankelijk autoadvies & aankoopbegeleiding | Telesto Motors",
     description:
-      "De onafhankelijke auto-adviseur die luistert naar jouw wensen. Onafhankelijk advies, technische keuring en prijsonderhandeling.",
-    images: ["/images/hero-bmw.jpg"],
+      "Telesto Motors is de onafhankelijke autoadviseur voor particulieren en ondernemers: auto zoeken, aankoopkeuring en prijsonderhandeling. Actief sinds 2008.",
+    images: ["/images/og/home.jpg"],
   },
   robots: {
     index: true,
@@ -69,26 +71,25 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "https://telestomotors.nl",
-  },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://telestomotors.nl",
+  "@id": SITE_URL,
   name: "Telesto Motors",
   description:
-    "Onafhankelijke auto-adviseur voor particulieren en bedrijven in Nederland. Persoonlijke autoselectie, technische keuring en prijsonderhandeling.",
-  url: "https://telestomotors.nl",
+    "Onafhankelijke autoadviseur voor particulieren en bedrijven in Nederland. Persoonlijke autoselectie, technische keuring en prijsonderhandeling.",
+  url: SITE_URL,
   telephone: "+31620779977",
   email: "info@telestomotors.nl",
   foundingDate: "2008",
-  areaServed: {
-    "@type": "Country",
-    name: "Nederland",
-  },
+  // Servicegebied zoals ingesteld in het Google Bedrijfsprofiel (zonder zichtbaar adres).
+  areaServed: [
+    { "@type": "Country", name: "Nederland" },
+    { "@type": "AdministrativeArea", name: "Noord-Holland" },
+    { "@type": "City", name: "Amsterdam" },
+  ],
   address: {
     "@type": "PostalAddress",
     addressCountry: "NL",
@@ -107,8 +108,8 @@ const jsonLd = {
       closes: "16:00",
     }
   ],
-  image: "https://telestomotors.nl/images/hero-bmw.jpg",
-  logo: "https://telestomotors.nl/images/telesto-logo-color.svg",
+  image: `${SITE_URL}/images/hero-bmw.jpg`,
+  logo: `${SITE_URL}/images/telesto-logo-color.svg`,
   sameAs: ["https://www.instagram.com/telesto.motors", "https://www.facebook.com/profile.php?id=61596256141311"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",

@@ -15,7 +15,7 @@ const BRAND_LOGOS = [
   { src: '/images/brands/tesla.svg', alt: 'Tesla', cls: 'h-7 sm:h-9', w: 255, h: 254 },
   { src: '/images/brands/toyota.svg', alt: 'Toyota', cls: 'h-4 sm:h-5', w: 251, h: 42 },
   { src: '/images/brands/renault.svg', alt: 'Renault', cls: 'h-8 sm:h-10', w: 24, h: 24 },
-  { src: '/images/brands/mercedes.webp', alt: 'Mercedes-Benz', cls: 'h-8 sm:h-10', w: 128, h: 128 },
+  { src: '/images/brands/mercedes.webp', alt: 'Mercedes-Benz', cls: 'h-8 sm:h-10', w: 96, h: 96 },
   { src: '/images/brands/volvo.svg', alt: 'Volvo', cls: 'h-4 sm:h-5', w: 800, h: 110 },
   { src: '/images/brands/citroen.svg', alt: 'Citroën', cls: 'h-8 sm:h-10', w: 24, h: 24 },
   { src: '/images/brands/ford-mono.svg', alt: 'Ford', cls: 'h-5 sm:h-6', w: 24, h: 9 },

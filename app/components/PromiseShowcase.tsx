@@ -153,7 +153,7 @@ export default function PromiseShowcase() {
                           src={p.image}
                           alt={p.alt}
                           fill
-                          sizes="(orientation: landscape) and (max-height: 500px) 40vw, 100vw"
+                          sizes="(orientation: landscape) and (max-height: 500px) 40vw, calc(100vw - 3rem)"
                           className="object-cover"
                         />
                       </div>

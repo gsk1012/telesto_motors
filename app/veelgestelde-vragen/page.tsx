@@ -1,3 +1,4 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 import StickyNav from '../components/StickyNav'
 import { DEFAULT_NAV } from '../components/nav'
@@ -16,15 +17,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
-    url: 'https://telestomotors.nl/veelgestelde-vragen',
+    url: `${SITE_URL}/veelgestelde-vragen`,
     siteName: 'Telesto Motors',
     title: 'Veelgestelde vragen | Telesto Motors',
     description: DESCRIPTION,
     images: [
       {
-        url: '/images/faq/hero-audi.jpg',
-        width: 1536,
-        height: 1024,
+        url: '/images/og/veelgestelde-vragen.jpg',
+        width: 1200,
+        height: 630,
         alt: 'Telesto Motors, veelgestelde vragen',
       },
     ],
@@ -33,10 +34,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Veelgestelde vragen | Telesto Motors',
     description: DESCRIPTION,
-    images: ['/images/faq/hero-audi.jpg'],
+    images: ['/images/og/veelgestelde-vragen.jpg'],
   },
   alternates: {
-    canonical: 'https://telestomotors.nl/veelgestelde-vragen',
+    canonical: `${SITE_URL}/veelgestelde-vragen`,
   },
 }
 
@@ -67,12 +68,12 @@ export default function FaqPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://telestomotors.nl' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Veelgestelde vragen',
-        item: 'https://telestomotors.nl/veelgestelde-vragen',
+        item: `${SITE_URL}/veelgestelde-vragen`,
       },
     ],
   }

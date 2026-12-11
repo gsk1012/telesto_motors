@@ -21,7 +21,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: 'Wat doet Telesto Motors precies?',
         answer:
-          'Wij zijn een onafhankelijke auto-adviseur. We helpen je bij het kiezen van de juiste auto, keuren hem technisch vooraf, onderhandelen over de prijs en voorwaarden en denken mee over de financiering. Je bepaalt zelf hoeveel je uit handen geeft.',
+          'Wij zijn een onafhankelijke autoadviseur. We helpen je bij het kiezen van de juiste auto, keuren hem technisch vooraf, onderhandelen over de prijs en voorwaarden en denken mee over de financiering. Je bepaalt zelf hoeveel je uit handen geeft.',
         link: { href: '/diensten', label: 'Bekijk onze diensten' },
       },
       {

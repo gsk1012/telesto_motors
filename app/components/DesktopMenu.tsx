@@ -104,7 +104,7 @@ export default function DesktopMenu({ links, logoHref = '/', ctaHref = '#contact
                 <div className="flex items-center justify-end px-10 pt-8">
                   <a href={logoHref} onClick={() => setOpen(false)} className="flex w-fit items-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/telesto-logo-color.svg" alt="Telesto Motors" className="h-16 w-auto" />
+                    <img src="/images/telesto-logo-color.svg" alt="Telesto Motors" width={75} height={64} decoding="async" className="h-16 w-auto" />
                   </a>
                 </div>
 

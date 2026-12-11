@@ -3,10 +3,11 @@
 /*
  * Cross-browser parallax for a full-bleed section image. The image is scaled
  * up to create headroom, then drifted vertically based on how far its section
- * has travelled through the viewport. Runs a rAF loop only while the section is
- * on screen (started/stopped by an IntersectionObserver), writes the transform
- * straight to the DOM (no React state), and collapses to a static, slightly
- * zoomed image under prefers-reduced-motion.
+ * has travelled through the viewport. Updates at most once per frame, and only
+ * when the page actually scrolls or resizes while the section is on screen
+ * (gated by an IntersectionObserver) — a visitor who stops to read costs zero
+ * work. Writes the transform straight to the DOM (no React state), and
+ * collapses to a static, slightly zoomed image under prefers-reduced-motion.
  */
 
 import { useEffect, useRef } from 'react'
@@ -43,9 +44,10 @@ export default function ParallaxImage({
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let raf = 0
-    let running = false
+    let visible = false
 
     const update = () => {
+      raf = 0
       const rect = wrap.getBoundingClientRect()
       const vh = window.innerHeight || document.documentElement.clientHeight
       // -1 when the section sits below the viewport, +1 when above, 0 when centred.
@@ -53,25 +55,30 @@ export default function ParallaxImage({
       const progress = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - vh / 2) / denom))
       const y = -progress * strength * rect.height
       inner.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale})`
-      raf = requestAnimationFrame(update)
+    }
+    const schedule = () => {
+      if (visible && !raf) raf = requestAnimationFrame(update)
     }
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !running) {
-          running = true
-          raf = requestAnimationFrame(update)
-        } else if (!entry.isIntersecting && running) {
-          running = false
+        visible = entry.isIntersecting
+        if (visible) schedule()
+        else if (raf) {
           cancelAnimationFrame(raf)
+          raf = 0
         }
       },
       { threshold: 0 },
     )
     io.observe(wrap)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
 
     return () => {
       io.disconnect()
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
       cancelAnimationFrame(raf)
     }
   }, [strength, scale])

@@ -1,3 +1,4 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -25,16 +26,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
-    url: 'https://telestomotors.nl/over-ons',
+    url: `${SITE_URL}/over-ons`,
     siteName: 'Telesto Motors',
     title: 'Over ons | Telesto Motors',
     description:
       'Sinds 2008 het onafhankelijke autoadviesbureau dat altijd aan jouw kant staat. Geen voorraad, geen dealer: alleen jouw belang.',
     images: [
       {
-        url: '/images/over-ons/hero-bmw-x7-hd.webp',
-        width: 2000,
-        height: 1125,
+        url: '/images/og/over-ons.jpg',
+        width: 1200,
+        height: 630,
         alt: 'Telesto Motors, over ons',
       },
     ],
@@ -43,10 +44,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Over ons | Telesto Motors',
     description: 'Sinds 2008 het onafhankelijke autoadviesbureau dat altijd aan jouw kant staat.',
-    images: ['/images/over-ons/hero-bmw-x7-hd.webp'],
+    images: ['/images/og/over-ons.jpg'],
   },
   alternates: {
-    canonical: 'https://telestomotors.nl/over-ons',
+    canonical: `${SITE_URL}/over-ons`,
   },
 }
 
@@ -114,12 +115,12 @@ export default function OverOnsPage() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: 'Over ons',
-    url: 'https://telestomotors.nl/over-ons',
+    url: `${SITE_URL}/over-ons`,
     mainEntity: {
       '@type': 'Organization',
       name: 'Telesto Motors',
       foundingDate: '2008',
-      url: 'https://telestomotors.nl',
+      url: SITE_URL,
     },
   }
 
@@ -127,8 +128,8 @@ export default function OverOnsPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://telestomotors.nl' },
-      { '@type': 'ListItem', position: 2, name: 'Over ons', item: 'https://telestomotors.nl/over-ons' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Over ons', item: `${SITE_URL}/over-ons` },
     ],
   }
 

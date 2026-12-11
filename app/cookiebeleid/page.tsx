@@ -1,3 +1,4 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 import StickyNav from '../components/StickyNav'
 import ScrollAnimator from '../components/ScrollAnimator'
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Welke cookies Telesto Motors gebruikt, waarvoor, hoe lang ze bewaard blijven en hoe je jouw keuze op elk moment wijzigt.',
   alternates: {
-    canonical: 'https://telestomotors.nl/cookiebeleid',
+    canonical: `${SITE_URL}/cookiebeleid`,
   },
 }
 

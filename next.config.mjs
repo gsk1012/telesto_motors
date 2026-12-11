@@ -43,6 +43,17 @@ const nextConfig = {
           { key: "Content-Security-Policy-Report-Only", value: csp },
         ],
       },
+      {
+        // Bestanden uit public/images die direct (zonder de Next-optimizer) worden
+        // geladen: logo en merklogo's. Standaard is dat max-age=0, waardoor elke
+        // terugkerende bezoeker ze allemaal opnieuw moet controleren. Een week vers
+        // plus een maand stale-while-revalidate; zelfde afweging als minimumCacheTTL
+        // hierboven: niet "immutable", want de bestandsnamen bevatten geen hash.
+        source: "/images/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
+        ],
+      },
     ];
   },
   async redirects() {

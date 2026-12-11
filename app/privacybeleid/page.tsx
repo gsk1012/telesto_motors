@@ -1,3 +1,4 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 import StickyNav from '../components/StickyNav'
 import ScrollAnimator from '../components/ScrollAnimator'
@@ -30,10 +31,10 @@ export const metadata: Metadata = {
     'Welke persoonsgegevens Telesto Motors verwerkt, waarvoor, met wie wij ze delen, hoe lang wij ze bewaren en welke rechten u heeft.',
   robots: {
     index: false,
-    follow: false,
+    follow: true,
   },
   alternates: {
-    canonical: 'https://telestomotors.nl/privacybeleid',
+    canonical: `${SITE_URL}/privacybeleid`,
   },
 }
 

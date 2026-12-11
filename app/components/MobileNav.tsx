@@ -105,7 +105,7 @@ export default function MobileNav({
               <div className="absolute inset-y-0 right-0 flex w-[min(80vw,20rem)] flex-col overflow-y-auto overscroll-contain ls:w-[min(88vw,36rem)]">
                 {/* Header (mirrors the page nav so the toggle lines up with it) */}
                 <div className="flex items-center px-6 py-5 ls:py-2">
-                  <img src="/images/telesto-logo-color.svg" alt="Telesto Motors" className="h-16 w-auto ls:h-12" />
+                  <img src="/images/telesto-logo-color.svg" alt="Telesto Motors" width={75} height={64} decoding="async" className="h-16 w-auto ls:h-12" />
                 </div>
 
                 {/* Links */}

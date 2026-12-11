@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { getImageProps } from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import SplitHeading from './SplitHeading'
@@ -18,14 +18,39 @@ import { useInView } from './useInView'
  *  4. Tekst + CTA's.
  */
 
+// `desktopFocus` staat voluit met md:/ls:-prefix, zodat Tailwind de classes in de broncode vindt.
 type Slide = { src: string; mobileSrc: string; alt: string; desktopFocus: string; topShade?: boolean }
 
 const SLIDES: Slide[] = [
-  { src: '/images/hero/hero-bmw-x5-breed.webp', mobileSrc: '/images/hero/hero-bmw-x5-m.webp', alt: 'Zwarte BMW X5 rijdt door opwaaiende sneeuw tussen ijswanden', desktopFocus: 'object-[20%_center]' },
-  { src: '/images/hero/hero-tesla-desktop.webp', mobileSrc: '/images/hero/hero-tesla-m.webp', alt: 'Droomauto klaar voor overhandiging', desktopFocus: 'object-[50%_center]', topShade: true },
-  { src: '/images/hero/hero-mercedes-s-ver6.webp', mobileSrc: '/images/hero/hero-mercedes-s-m.webp', alt: 'Premium auto geselecteerd door Telesto', desktopFocus: 'object-[50%_center]' },
-  { src: '/images/hero/hero-mercedes-s-klasse-zoom2.webp', mobileSrc: '/images/diensten/mercedes-s-klasse.jpg', alt: 'Zwarte Mercedes-Benz S-Klasse van voren met verlichte koplampen', desktopFocus: 'object-right' },
+  { src: '/images/hero/hero-bmw-x5-breed.webp', mobileSrc: '/images/hero/hero-bmw-x5-m.webp', alt: 'Zwarte BMW X5 rijdt door opwaaiende sneeuw tussen ijswanden', desktopFocus: 'md:object-[20%_center] ls:object-[20%_center]' },
+  { src: '/images/hero/hero-tesla-desktop.webp', mobileSrc: '/images/hero/hero-tesla-m.webp', alt: 'Droomauto klaar voor overhandiging', desktopFocus: 'md:object-[50%_center] ls:object-[50%_center]', topShade: true },
+  { src: '/images/hero/hero-mercedes-s-ver6.webp', mobileSrc: '/images/hero/hero-mercedes-s-m.webp', alt: 'Premium auto geselecteerd door Telesto', desktopFocus: 'md:object-[50%_center] ls:object-[50%_center]' },
+  { src: '/images/hero/hero-mercedes-s-klasse-zoom2.webp', mobileSrc: '/images/diensten/mercedes-s-klasse.jpg', alt: 'Zwarte Mercedes-Benz S-Klasse van voren met verlichte koplampen', desktopFocus: 'md:object-right ls:object-right' },
 ]
+
+// Wanneer de brede foto geldt: vanaf md, en op een telefoon in liggende stand
+// (zelfde query als het Tailwind `ls:`-scherm in tailwind.config.ts).
+const DESKTOP_MEDIA = '(min-width: 768px), (orientation: landscape) and (max-height: 500px) and (max-width: 1023px)'
+
+/*
+ * Eén <picture> per slide in plaats van twee losse <Image>'s die met CSS worden
+ * verborgen. Een verborgen <img> wordt namelijk gewoon gedownload, en met
+ * `priority` kregen beide versies ook nog een preload: elke bezoeker haalde zo
+ * de mobiele én de brede foto op. Met <source media> kiest de browser er één.
+ */
+function HeroPicture({ slide, first }: { slide: Slide; first: boolean }) {
+  const common = { alt: slide.alt, fill: true, sizes: '100vw' } as const
+  const priority = first ? ({ loading: 'eager', fetchPriority: 'high' } as const) : {}
+  const { props: { srcSet: desktopSrcSet } } = getImageProps({ ...common, src: slide.src })
+  const { props: mobile } = getImageProps({ ...common, ...priority, src: slide.mobileSrc })
+  return (
+    <picture>
+      <source media={DESKTOP_MEDIA} srcSet={desktopSrcSet} sizes="100vw" />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt zit in de props */}
+      <img {...mobile} className={`object-cover object-center ${slide.desktopFocus}`} />
+    </picture>
+  )
+}
 
 const INTERVAL = 5000
 
@@ -66,28 +91,40 @@ export default function HeroCinematic() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
 
+    // De loop draait alleen zolang de laag nog naar het doel beweegt. Staat de
+    // muis stil (of is de hero uit beeld), dan kost hij niets: geen 60 style-writes
+    // per seconde voor de hele duur van het bezoek.
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0
+    const tick = () => {
+      x += (tx - x) * 0.06
+      y += (ty - y) * 0.06
+      const settled = Math.abs(tx - x) < 0.01 && Math.abs(ty - y) < 0.01
+      if (settled) { x = tx; y = ty }
+      layer.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`
+      raf = settled ? 0 : requestAnimationFrame(tick)
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick) }
     const onMove = (e: PointerEvent) => {
       const r = section.getBoundingClientRect()
       tx = ((e.clientX - r.left) / r.width - 0.5) * -18
       ty = ((e.clientY - r.top) / r.height - 0.5) * -10
+      kick()
     }
-    const onLeave = () => { tx = 0; ty = 0 }
-    const tick = () => {
-      x += (tx - x) * 0.06
-      y += (ty - y) * 0.06
-      layer.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`
-      raf = requestAnimationFrame(tick)
-    }
+    const onLeave = () => { tx = 0; ty = 0; kick() }
     section.addEventListener('pointermove', onMove)
     section.addEventListener('pointerleave', onLeave)
-    raf = requestAnimationFrame(tick)
     return () => {
       section.removeEventListener('pointermove', onMove)
       section.removeEventListener('pointerleave', onLeave)
       cancelAnimationFrame(raf)
     }
   }, [])
+
+  // De eindeloze CSS-loops (camera-drift, mist) stilzetten zodra de hero uit
+  // beeld is; verderop op de pagina rekent de GPU anders gewoon door.
+  useEffect(() => {
+    sectionRef.current?.toggleAttribute('data-offscreen', !inView)
+  }, [inView])
 
   return (
     <section
@@ -108,25 +145,8 @@ export default function HeroCinematic() {
                 >
                   {/* mobiel: foto omhoog geschoven zodat de auto bovenin staat en de tekst
                       eronder op donkere grond leesbaar is (niet over de grille) */}
-                  <div className="absolute inset-x-0 top-[-30%] h-full md:hidden ls:hidden">
-                    <Image
-                      src={slide.mobileSrc}
-                      alt={slide.alt}
-                      fill
-                      priority={i === 0}
-                      sizes="100vw"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                  <div className="absolute inset-0 hidden md:block ls:block">
-                    <Image
-                      src={slide.src}
-                      alt=""
-                      fill
-                      priority={i === 0}
-                      sizes="100vw"
-                      className={`object-cover ${slide.desktopFocus}`}
-                    />
+                  <div className="absolute inset-x-0 top-[-30%] h-full md:top-0 ls:top-0">
+                    <HeroPicture slide={slide} first={i === 0} />
                   </div>
                   {slide.topShade && (
                     <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/40 to-transparent md:h-56" />
@@ -188,7 +208,7 @@ export default function HeroCinematic() {
             className="animate-fade-up mt-6 max-w-lg text-base/relaxed [text-wrap:balance] text-white/75 sm:text-lg/relaxed ls:mt-3 ls:text-base/relaxed"
             style={{ animationDelay: '0.55s' }}
           >
-            Wij zoeken, keuren en onderhandelen. Jij stapt alleen nog in.
+            Jouw onafhankelijke autoadviseur: wij zoeken, keuren en onderhandelen. Jij stapt alleen nog in.
           </p>
 
           <div

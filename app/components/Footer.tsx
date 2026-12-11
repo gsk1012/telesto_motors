@@ -1,18 +1,25 @@
 import { DEFAULT_NAV } from './nav'
+import { SERVICES } from '../diensten/services'
 
 export default function Footer() {
   return (
     <footer className="-mt-px bg-footer pt-16 pb-8 text-white/80">
-      <div className="mx-auto grid max-w-container gap-10 px-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-container gap-10 px-6 sm:grid-cols-2 lg:grid-cols-5">
         <div className="sm:col-span-2 lg:col-span-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* width/height = verhouding van de SVG (3240 × 2786), zodat er geen
+              verspringing is; lazy omdat de footer nooit bij binnenkomst in beeld is. */}
           <img
             src="/images/telesto-logo-color.svg"
             alt="Telesto Motors"
+            width={93}
+            height={80}
+            loading="lazy"
+            decoding="async"
             className="h-20 w-auto"
           />
           <p className="mt-4 max-w-xs text-sm text-white/60">
-            De onafhankelijke auto-adviseur die luistert naar jouw wensen.
+            De onafhankelijke autoadviseur die luistert naar jouw wensen.
           </p>
         </div>
         <div>
@@ -31,11 +38,25 @@ export default function Footer() {
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-white">
+            Diensten
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {SERVICES.map((service) => (
+              <li key={service.slug}>
+                <a href={`/diensten/${service.slug}`} className="transition-colors hover:text-white">
+                  {service.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-widest text-white">
             Contact
           </p>
           <ul className="mt-4 space-y-2 text-sm text-white/60">
-            <li>info@telestomotors.nl</li>
-            <li>+31 (0)6 20 77 99 77</li>
+            <li><a href="mailto:info@telestomotors.nl" className="transition-colors hover:text-white">info@telestomotors.nl</a></li>
+            <li><a href="tel:+31620779977" className="transition-colors hover:text-white">+31 (0)6 20 77 99 77</a></li>
             <li>Nederland</li>
             <li>KvK: 94648042</li>
           </ul>
@@ -52,7 +73,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-12 max-w-container flex flex-col items-center gap-2 border-t border-white/10 px-6 pt-6 text-xs text-white/40 sm:flex-row sm:justify-between">
+      <div className="mx-auto mt-12 max-w-container flex flex-col items-center gap-2 border-t border-white/10 px-6 pt-6 text-xs text-white/55 sm:flex-row sm:justify-between">
         <span>© {new Date().getFullYear()} Telesto Motors</span>
         <div className="flex items-center gap-4">
           <a href="/privacybeleid" className="transition-colors hover:text-white/70">

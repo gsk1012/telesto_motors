@@ -1,14 +1,15 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import StickyNav from '../components/StickyNav'
 import { DEFAULT_NAV } from '../components/nav'
 import ParallaxImage from '../components/ParallaxImage'
 import FaqSection from '../components/FaqSection'
+import type { FaqItem } from '../components/FaqAccordion'
 import SplitHeading from '../components/SplitHeading'
 import BrandsMarquee from '../components/BrandsMarquee'
 import SocialInstagram from '../components/SocialInstagram'
 import ScrollAnimator from '../components/ScrollAnimator'
-import { FAQS } from '../lib/faqs'
 import { SERVICES } from './services'
 import ServicePanels from './ServicePanels'
 
@@ -16,20 +17,20 @@ export const metadata: Metadata = {
   title: 'Diensten',
   description:
     'Van persoonlijk advies en technische keuring tot prijsonderhandeling, begeleiding en EV-advies. Alle diensten van Telesto Motors, jouw onafhankelijke autoadviseur.',
-  alternates: { canonical: 'https://telestomotors.nl/diensten' },
+  alternates: { canonical: `${SITE_URL}/diensten` },
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
-    url: 'https://telestomotors.nl/diensten',
+    url: `${SITE_URL}/diensten`,
     siteName: 'Telesto Motors',
     title: 'Diensten | Telesto Motors',
     description:
       'Van persoonlijk advies en technische keuring tot prijsonderhandeling, begeleiding en EV-advies. Onafhankelijk autoadvies dat luistert naar jouw wensen.',
     images: [
       {
-        url: '/images/diensten/hero-bmw-m.webp',
-        width: 2000,
-        height: 1125,
+        url: '/images/og/diensten.jpg',
+        width: 1200,
+        height: 630,
         alt: 'Telesto Motors — Diensten',
       },
     ],
@@ -39,9 +40,34 @@ export const metadata: Metadata = {
     title: 'Diensten | Telesto Motors',
     description:
       'Van persoonlijk advies en technische keuring tot prijsonderhandeling, begeleiding en EV-advies.',
-    images: ['/images/diensten/hero-bmw-m.webp'],
+    images: ['/images/og/diensten.jpg'],
   },
 }
+
+const DIENSTEN_FAQS: FaqItem[] = [
+  {
+    question: 'Kan ik een dienst los afnemen?',
+    answer:
+      'Diensten worden niet los verkocht: elke dienst is onderdeel van een of meer pakketten. Zo weet je vooraf precies wat je krijgt. Financieringsadvies is de uitzondering, dat is een aanvullende dienst op onze aankoopbegeleiding.',
+    link: { href: '/pakketten', label: 'Bekijk de pakketten' },
+  },
+  {
+    question: 'Welke diensten zitten in elk pakket?',
+    answer:
+      'Persoonlijke autoselectie, aankoopbegeleiding, technische consultatie en EV- en hybride-advies zitten in elk pakket. Prijsonderhandeling zit in Deluxe en Excellent, de technische keuring in Excellent.',
+  },
+  {
+    question: 'Wat is het verschil tussen technische consultatie en een technische keuring?',
+    answer:
+      'Bij een consultatie beantwoorden we je vragen over een model, motor of uitvoering. Een keuring is de fysieke aankoopkeuring van een specifieke auto, voordat je tekent.',
+    link: { href: '/diensten/technische-keuring', label: 'Over de aankoopkeuring' },
+  },
+  {
+    question: 'Werken jullie ook online?',
+    answer:
+      'Ja. Onze aankoopbegeleiding gaat online of op locatie, helemaal in jouw tempo, met één vast aanspreekpunt.',
+  },
+]
 
 const JOURNEY = [
   {
@@ -79,28 +105,18 @@ export default function DienstenPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Diensten',
-    url: 'https://telestomotors.nl/diensten',
+    url: `${SITE_URL}/diensten`,
     hasPart: SERVICES.map((s) => ({
       '@type': 'Service',
       name: s.title,
-      url: `https://telestomotors.nl/diensten/${s.slug}`,
+      url: `${SITE_URL}/diensten/${s.slug}`,
     })),
   }
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  }
 
   return (
     <main className="bg-cream text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
       {/* ===== Hero (full-height parallax photo, copy weighted to the left) ===== */}
@@ -257,7 +273,7 @@ export default function DienstenPage() {
       </section>
 
       {/* ===== FAQ ===== */}
-      <FaqSection blurb="de dienst die past." />
+      <FaqSection blurb="de dienst die past." items={DIENSTEN_FAQS} />
 
       {/* ===== Social / Instagram ===== */}
       <SocialInstagram />

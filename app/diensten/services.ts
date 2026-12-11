@@ -1,4 +1,5 @@
 import type { PackageTier } from '../lib/pakketten'
+import type { FaqItem } from '../components/FaqAccordion'
 
 /*
  * Shared service data. Used by the homepage service cards and the diensten
@@ -37,6 +38,8 @@ export interface Service {
   packageNote: string
   metaTitle: string
   metaDescription: string
+  /** Eigen vragen per dienst: unieke tekst voor de pagina, los van de algemene FAQ. */
+  faqs: FaqItem[]
 }
 
 export const SERVICES: Service[] = [
@@ -85,9 +88,26 @@ export const SERVICES: Service[] = [
     packages: ['Elite', 'Deluxe', 'Excellent'],
     packageNote:
       'Autoselectie is de basis van elk traject en zit daarom in alle drie de pakketten.',
-    metaTitle: 'Persoonlijke autoselectie',
+    metaTitle: 'Auto laten zoeken: persoonlijke autoselectie',
     metaDescription:
-      'Zo vindt Telesto Motors objectief de auto die past bij jouw leven, wensen en budget. Onafhankelijk, zonder merkbinding, onderdeel van elk pakket.',
+      'Auto laten zoeken? Zo vindt Telesto Motors objectief de auto die past bij jouw leven, wensen en budget. Onafhankelijk, zonder merkbinding, onderdeel van elk pakket.',
+    faqs: [
+      {
+        question: 'Wat is persoonlijke autoselectie?',
+        answer:
+          'We zoeken objectief naar de auto die past bij jouw leven, wensen en budget. Omdat we geen voorraad en geen merkbinding hebben, krijg je een shortlist op maat met de voor- en nadelen helder naast elkaar.',
+      },
+      {
+        question: 'Moet ik al weten welk merk of model ik wil?',
+        answer:
+          'Nee. We beginnen met jouw wensen, budget en rijgedrag en vertalen die naar een gerichte zoektocht. Weet je al een model, dan toetsen we eerst of het echt bij je past.',
+      },
+      {
+        question: 'Zit persoonlijke autoselectie in elk pakket?',
+        answer:
+          'Ja, autoselectie is onderdeel van Telesto Elite, Deluxe en Excellent. Het verschil zit in hoeveel we daarna voor je overnemen.',
+      },
+    ],
   },
   {
     slug: 'technische-keuring',
@@ -102,7 +122,7 @@ export const SERVICES: Service[] = [
     detailImageAlt: 'Technicus leest met een tablet de motor van een auto uit tijdens een aankoopkeuring',
     headline: ['Wat de foto', 'niet laat zien'],
     intro:
-      "Een occasion ziet er op foto's altijd perfect uit. Wat er echt speelt, zit onder de motorkap, in de boordcomputer en in de onderhoudshistorie. Met een grondige keuring brengen we dat in kaart, nog vóór er een handtekening onder de koop staat.",
+      "Een occasion ziet er op foto's altijd perfect uit. Wat er echt speelt, zit onder de motorkap, in de boordcomputer en in de onderhoudshistorie. Met een grondige aankoopkeuring brengen we dat in kaart, nog vóór er een handtekening onder de koop staat.",
     paragraphs: [
       'We controleren de auto van bumper tot bumper: motor, transmissie, remmen, ophanging, banden, elektronica en carrosserie. Foutcodes lezen we uit en de kilometerstand leggen we naast de onderhoudshistorie.',
       "Bij elektrische en hybride auto's kijken we extra naar het accupakket, vaak de duurste component van de auto. De uitkomst leggen we vast in een helder rapport met een eerlijk oordeel.",
@@ -134,9 +154,26 @@ export const SERVICES: Service[] = [
     packages: ['Excellent'],
     packageNote:
       'De technische keuring is onderdeel van Telesto Excellent, het pakket waarin we de aankoop volledig voor je regelen.',
-    metaTitle: 'Technische keuring',
+    metaTitle: 'Aankoopkeuring auto: technische keuring',
     metaDescription:
-      'Hoe Telesto Motors een auto vóór aankoop keurt: motor, elektronica, historie en accugezondheid. Onderdeel van het pakket Telesto Excellent.',
+      'Aankoopkeuring van je auto door Telesto Motors: motor, elektronica, historie en accugezondheid gecontroleerd vóór je koopt. Onderdeel van Telesto Excellent.',
+    faqs: [
+      {
+        question: 'Wat controleert Telesto bij een aankoopkeuring?',
+        answer:
+          'We controleren de auto van bumper tot bumper: motor, transmissie, remmen, ophanging, banden, elektronica en carrosserie. Foutcodes lezen we uit en de kilometerstand leggen we naast de onderhoudshistorie.',
+      },
+      {
+        question: "Keuren jullie ook elektrische en hybride auto's?",
+        answer:
+          "Ja. Bij elektrische en hybride auto's kijken we extra naar het accupakket, vaak de duurste component van de auto. De uitkomst staat in een helder rapport met een eerlijk oordeel.",
+      },
+      {
+        question: 'In welk pakket zit de technische keuring?',
+        answer:
+          'De technische keuring is onderdeel van Telesto Excellent, het pakket waarin we de aankoop volledig voor je regelen.',
+      },
+    ],
   },
   {
     slug: 'prijsonderhandeling',
@@ -145,7 +182,7 @@ export const SERVICES: Service[] = [
       'Wij onderhandelen namens jou de scherpste prijs en voorwaarden. Jij profiteert van onze kennis van de markt.',
     image: '/images/kenmerken/prijsonderhandeling-kaart.webp',
     heroImage: '/images/kenmerken/prijsonderhandeling-banner-v2.webp',
-    heroLines: ['Prijs-', 'onderhandeling'],
+    heroLines: ['Prijs\u00AD', 'onderhandeling'],
     tagline:
       'Nooit meer betalen dan een auto waard is. Zo zetten we onze marktkennis in voor de scherpste deal.',
     detailImage: '/images/kenmerken/prijsonderhandeling.webp',
@@ -187,14 +224,31 @@ export const SERVICES: Service[] = [
     metaTitle: 'Prijsonderhandeling',
     metaDescription:
       'Zo onderhandelt Telesto Motors namens jou de scherpste prijs én de beste voorwaarden. Onderdeel van de pakketten Deluxe en Excellent.',
+    faqs: [
+      {
+        question: 'Wat houdt prijsonderhandeling in?',
+        answer:
+          'We bepalen eerst de werkelijke waarde van de auto, bouwen een strategie en onderhandelen namens jou met de verkoper. Daarna ronden we de afspraken netjes af.',
+      },
+      {
+        question: 'Onderhandelen jullie alleen over de prijs?',
+        answer:
+          'Nee, ook over de voorwaarden. De vraagprijs is zelden de echte prijs, en de afspraken eromheen bepalen mee wat je uiteindelijk kwijt bent.',
+      },
+      {
+        question: 'In welk pakket zit prijsonderhandeling?',
+        answer:
+          'Prijsonderhandeling is onderdeel van Telesto Deluxe en Telesto Excellent.',
+      },
+    ],
   },
   {
     slug: 'aankoopbegeleiding',
-    title: 'Flexibele begeleiding',
+    title: 'Aankoopbegeleiding',
     shortBody:
       'Online of op locatie: wij begeleiden je door het hele aankooptraject, van de eerste vraag tot de proefrit en de overdracht van de sleutels.',
     image: '/images/over-ons.jpg',
-    heroLines: ['Flexibele', 'begeleiding'],
+    heroLines: ['Aankoop\u00AD', 'begeleiding'],
     tagline:
       'Eén vast aanspreekpunt, het hele traject lang. Online wanneer het snel moet, in persoon wanneer het telt.',
     detailImage: '/images/diensten/intro.jpg',
@@ -233,9 +287,26 @@ export const SERVICES: Service[] = [
     packages: ['Elite', 'Deluxe', 'Excellent'],
     packageNote:
       'Begeleiding zit in elk pakket en groeit mee: van gericht advies bij Elite tot begeleiding tot en met de overdracht bij Excellent.',
-    metaTitle: 'Flexibele begeleiding bij autoaankoop',
+    metaTitle: 'Aankoopbegeleiding auto, online of op locatie',
     metaDescription:
       'Zo begeleidt Telesto Motors je online of op locatie door het aankooptraject, met één vast aanspreekpunt. Onderdeel van elk pakket.',
+    faqs: [
+      {
+        question: 'Kan de begeleiding ook online?',
+        answer:
+          'Ja. We begeleiden je online of op locatie, in jouw tempo. Je hebt één vast aanspreekpunt tijdens het hele traject.',
+      },
+      {
+        question: 'Hoe ver gaat de begeleiding?',
+        answer:
+          'Dat hangt af van je pakket. Bij Elite krijg je gericht advies, bij Excellent begeleiden we je tot en met de overdracht van de sleutels.',
+      },
+      {
+        question: 'Zit aankoopbegeleiding in elk pakket?',
+        answer:
+          'Ja, begeleiding zit in elk pakket en groeit mee met het pakket dat je kiest.',
+      },
+    ],
   },
   {
     slug: 'technische-consultatie',
@@ -285,6 +356,23 @@ export const SERVICES: Service[] = [
     metaTitle: 'Technische consultatie voor autokopers',
     metaDescription:
       'Vragen over een model, motor of uitvoering beantwoordt Telesto Motors onderbouwd, op basis van ervaring en marktdata. Onderdeel van elk pakket.',
+    faqs: [
+      {
+        question: 'Wat is een technische consultatie?',
+        answer:
+          'Heb je vragen over een model, motor of uitvoering, dan beantwoorden we die onderbouwd, op basis van ervaring en marktdata. Zo koop je niet op de folder, maar op feiten.',
+      },
+      {
+        question: 'Wat gebeurt er met het antwoord?',
+        answer:
+          'Het antwoord verwerken we in je advies, zodat het meeweegt in de keuze voor je auto.',
+      },
+      {
+        question: 'Zit technische consultatie in elk pakket?',
+        answer:
+          'Ja, technische consultatie is onderdeel van elk pakket.',
+      },
+    ],
   },
   {
     slug: 'ev-hybride-advies',
@@ -334,13 +422,30 @@ export const SERVICES: Service[] = [
     metaTitle: 'EV & hybride advies',
     metaDescription:
       'Zo helpt Telesto Motors je kiezen tussen elektrisch, hybride en benzine: werkelijke actieradius, laden en kosten per jaar. Onderdeel van elk pakket.',
+    faqs: [
+      {
+        question: 'Is elektrisch of hybride iets voor mij?',
+        answer:
+          'Dat hangt af van je rijprofiel. We kijken naar de werkelijke actieradius, de laadmogelijkheden en de kosten per jaar, en vergelijken elektrisch, hybride en benzine eerlijk naast elkaar.',
+      },
+      {
+        question: 'Beoordelen jullie ook de accu van een gebruikte EV?',
+        answer:
+          "Ja. Bij de technische keuring, onderdeel van Telesto Excellent, controleren we ook het accupakket van elektrische en hybride auto's.",
+      },
+      {
+        question: 'Zit EV- en hybride-advies in elk pakket?',
+        answer:
+          'Ja, dit advies is onderdeel van elk pakket.',
+      },
+    ],
   },
   {
     slug: 'financiering',
     title: 'Financiering',
     shortBody:
       'Een auto financieren zonder verrassingen. We vergelijken financieringsvormen onafhankelijk, rekenen de werkelijke maandkosten door en denken mee over de voorwaarden.',
-    image: '/images/diensten/financiering.png',
+    image: '/images/diensten/financiering.jpg',
     heroLines: ['Financiering'],
     tagline:
       'Financieren zonder kleine lettertjes. Zo vergelijken we de opties eerlijk en kies je de vorm die echt bij je past.',
@@ -383,6 +488,23 @@ export const SERVICES: Service[] = [
     metaTitle: 'Financiering',
     metaDescription:
       'Telesto Motors vergelijkt financieringsopties onafhankelijk, rekent de werkelijke maandkosten door en denkt mee over de voorwaarden.',
+    faqs: [
+      {
+        question: 'Kunnen jullie helpen met financiering?',
+        answer:
+          'Ja. We vergelijken financieringsopties onafhankelijk, rekenen de werkelijke maandkosten door en denken mee over de voorwaarden.',
+      },
+      {
+        question: 'Moet ik via jullie financieren?',
+        answer:
+          'Nee. Je bent nergens toe verplicht. Jij kiest zelf waar en hoe je financiert, wij helpen je de voorwaarden te begrijpen.',
+      },
+      {
+        question: 'Is financiering onderdeel van een pakket?',
+        answer:
+          'Nee, financieringsadvies is een aanvullende dienst op onze aankoopbegeleiding. Neem contact op en we bespreken wat bij jouw situatie past.',
+      },
+    ],
   },
 ]
 

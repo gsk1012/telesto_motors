@@ -1,3 +1,4 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import StickyNav from '../components/StickyNav'
@@ -26,16 +27,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
-    url: 'https://telestomotors.nl/contact',
+    url: `${SITE_URL}/contact`,
     siteName: 'Telesto Motors',
     title: 'Contact | Telesto Motors',
     description:
       'Stel je vraag of plan direct een vrijblijvende kennismaking. Bellen, appen of mailen kan ook. Reactie binnen één werkdag.',
     images: [
       {
-        url: '/images/contact/hero-audi-rs.jpg',
-        width: 1280,
-        height: 720,
+        url: '/images/og/contact.jpg',
+        width: 1200,
+        height: 630,
         alt: 'Telesto Motors — Contact',
       },
     ],
@@ -45,10 +46,10 @@ export const metadata: Metadata = {
     title: 'Contact | Telesto Motors',
     description:
       'Stel je vraag of plan direct een vrijblijvende kennismaking. Reactie binnen één werkdag.',
-    images: ['/images/contact/hero-audi-rs.jpg'],
+    images: ['/images/og/contact.jpg'],
   },
   alternates: {
-    canonical: 'https://telestomotors.nl/contact',
+    canonical: `${SITE_URL}/contact`,
   },
 }
 
@@ -158,11 +159,11 @@ export default function ContactPage() {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: 'Contact',
-    url: 'https://telestomotors.nl/contact',
+    url: `${SITE_URL}/contact`,
     mainEntity: {
       '@type': 'Organization',
       name: 'Telesto Motors',
-      url: 'https://telestomotors.nl',
+      url: SITE_URL,
       telephone: '+31620779977',
       email: 'info@telestomotors.nl',
       contactPoint: {
@@ -175,22 +176,13 @@ export default function ContactPage() {
     },
   }
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  }
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://telestomotors.nl' },
-      { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://telestomotors.nl/contact' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE_URL}/contact` },
     ],
   }
 
@@ -199,10 +191,6 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <script
         type="application/ld+json"

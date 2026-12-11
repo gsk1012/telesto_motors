@@ -1,14 +1,24 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 import StickyNav from '../components/StickyNav'
 import { DEFAULT_NAV } from '../components/nav'
+import Link from 'next/link'
 import ScrollAnimator from '../components/ScrollAnimator'
 import ParallaxImage from '../components/ParallaxImage'
 import SplitHeading from '../components/SplitHeading'
 import BrandsMarquee from '../components/BrandsMarquee'
 import FaqSection from '../components/FaqSection'
 import SocialInstagram from '../components/SocialInstagram'
-import { FAQS } from '../lib/faqs'
 import { PLANS } from '../lib/pakketten'
+
+// Feature → dienstpagina, zodat de pakketten naar de uitleg per dienst linken.
+const FEATURE_HREF: Record<string, string> = {
+  'Onafhankelijk auto-advies': '/diensten/persoonlijke-autoselectie',
+  Autosearch: '/diensten/persoonlijke-autoselectie',
+  'Selectie op wensen': '/diensten/persoonlijke-autoselectie',
+  'Screening & onderhandeling': '/diensten/prijsonderhandeling',
+  'Technische keuring': '/diensten/technische-keuring',
+}
 
 export const metadata: Metadata = {
   title: 'Pakketten & Prijzen',
@@ -25,16 +35,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
-    url: 'https://telestomotors.nl/pakketten',
+    url: `${SITE_URL}/pakketten`,
     siteName: 'Telesto Motors',
     title: 'Pakketten & Prijzen | Telesto Motors',
     description:
       'Kies het pakket dat past bij jouw wensen: Telesto Elite, Deluxe of Excellent. Van onafhankelijk auto-advies tot volledig ontzorgd van A tot Z.',
     images: [
       {
-        url: '/images/plans/hero-rs6.jpg',
-        width: 1559,
-        height: 1009,
+        url: '/images/og/pakketten.jpg',
+        width: 1200,
+        height: 630,
         alt: 'Telesto Motors, pakketten en prijzen',
       },
     ],
@@ -44,10 +54,10 @@ export const metadata: Metadata = {
     title: 'Pakketten & Prijzen | Telesto Motors',
     description:
       'Kies het pakket dat past bij jouw wensen: Telesto Elite, Deluxe of Excellent.',
-    images: ['/images/plans/hero-rs6.jpg'],
+    images: ['/images/og/pakketten.jpg'],
   },
   alternates: {
-    canonical: 'https://telestomotors.nl/pakketten',
+    canonical: `${SITE_URL}/pakketten`,
   },
 }
 
@@ -85,22 +95,13 @@ function PhoneIcon({ className = 'h-4 w-4' }: { className?: string }) {
 }
 
 export default function PlansPage() {
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  }
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://telestomotors.nl' },
-      { '@type': 'ListItem', position: 2, name: 'Pakketten', item: 'https://telestomotors.nl/pakketten' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Pakketten', item: `${SITE_URL}/pakketten` },
     ],
   }
 
@@ -109,10 +110,6 @@ export default function PlansPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <StickyNav links={DEFAULT_NAV} logoHref="/" ctaHref="/contact#formulier" />
 
@@ -222,7 +219,7 @@ export default function PlansPage() {
                     </span>
                   )}
 
-                  <h3 className="font-serif text-2xl font-light leading-snug text-white">{plan.name}</h3>
+                  <h2 className="font-serif text-2xl font-light leading-snug text-white">{plan.name}</h2>
 
                   <p className="mt-3 text-sm leading-relaxed text-white/60">{plan.description}</p>
 
@@ -231,7 +228,13 @@ export default function PlansPage() {
                       <li key={feature.label} className="flex items-center gap-3">
                         {feature.included ? <CheckIcon /> : <CrossIcon />}
                         <span className={`text-sm ${feature.included ? 'text-white/85' : 'text-white/40'}`}>
-                          {feature.label}
+                          {FEATURE_HREF[feature.label] ? (
+                            <Link href={FEATURE_HREF[feature.label]} className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-bronze">
+                              {feature.label}
+                            </Link>
+                          ) : (
+                            feature.label
+                          )}
                         </span>
                       </li>
                     ))}

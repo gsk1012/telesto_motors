@@ -181,7 +181,9 @@ export default function CookieConsent() {
           <p className="mt-2 text-sm leading-relaxed text-white/70 ls:mt-1">
             Wij gebruiken alleen wat nodig is, en met jouw toestemming ook cookies om de website te
             verbeteren en onze agenda te tonen. Je bepaalt zelf welke.{' '}
-            <a href="/cookiebeleid" className="text-bronze underline-offset-2 hover:underline">
+            {/* Lichter goud + vaste onderstreping: brons haalde op deze achtergrond
+                net geen 4,5:1, en een link in lopende tekst mag niet alleen op kleur leunen. */}
+            <a href="/cookiebeleid" className="text-[#C9A87A] underline underline-offset-2 transition-colors hover:text-white">
               Lees meer
             </a>
           </p>

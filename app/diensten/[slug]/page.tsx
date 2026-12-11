@@ -1,5 +1,7 @@
+import { SITE_URL } from '../../lib/site'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import FaqSection from '../../components/FaqSection'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import StickyNav from '../../components/StickyNav'
@@ -27,7 +29,7 @@ export async function generateMetadata({
     return { title: 'Dienst niet gevonden' }
   }
 
-  const url = `https://telestomotors.nl/diensten/${service.slug}`
+  const url = `${SITE_URL}/diensten/${service.slug}`
 
   return {
     title: service.metaTitle,
@@ -41,7 +43,7 @@ export async function generateMetadata({
       description: service.metaDescription,
       images: [
         {
-          url: service.image,
+          url: `/images/og/${service.slug}.jpg`,
           width: 1200,
           height: 630,
           alt: `Telesto Motors, ${service.title}`,
@@ -52,7 +54,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: `${service.metaTitle} | Telesto Motors`,
       description: service.metaDescription,
-      images: [service.image],
+      images: [`/images/og/${service.slug}.jpg`],
     },
     alternates: {
       canonical: url,
@@ -104,22 +106,22 @@ export default async function ServicePage({
     provider: {
       '@type': 'LocalBusiness',
       name: 'Telesto Motors',
-      url: 'https://telestomotors.nl',
+      url: SITE_URL,
     },
-    url: `https://telestomotors.nl/diensten/${service.slug}`,
+    url: `${SITE_URL}/diensten/${service.slug}`,
   }
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://telestomotors.nl' },
-      { '@type': 'ListItem', position: 2, name: 'Diensten', item: 'https://telestomotors.nl/diensten' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Diensten', item: `${SITE_URL}/diensten` },
       {
         '@type': 'ListItem',
         position: 3,
         name: service.title,
-        item: `https://telestomotors.nl/diensten/${service.slug}`,
+        item: `${SITE_URL}/diensten/${service.slug}`,
       },
     ],
   }
@@ -417,6 +419,11 @@ export default async function ServicePage({
         </div>
       </section>
       )}
+
+      {/* ===== Veelgestelde vragen over deze dienst ===== */}
+      <div className="-mt-px">
+        <FaqSection blurb={`${service.title.toLowerCase()}.`} items={service.faqs} />
+      </div>
 
       {/* ===== Andere diensten (image tiles, same photo language as the diensten panels) ===== */}
       <section className="bg-cream py-20 text-ink sm:py-24">
