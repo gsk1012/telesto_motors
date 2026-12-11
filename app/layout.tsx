@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import CookieConsent from "./components/CookieConsent";
 
-// Alleen de gewichten die de site daadwerkelijk gebruikt (light/regular/medium/
-// semibold). 700 en 800 kwamen nergens voor en kostten twee extra fontbestanden.
-const openSans = Open_Sans({
-  subsets: ["latin"],
+// Zelf gehost (variabel lettertype, gewichten 300–600, alleen latin) zodat de
+// build niet van Google Fonts afhangt — die gaf op Vercel een mislukte build
+// ("Cannot read properties of null (reading '1')" in next/font).
+const openSans = localFont({
+  src: "./fonts/OpenSans-latin.woff2",
   variable: "--font-open-sans",
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+  weight: "300 600",
 });
 
 export const metadata: Metadata = {
