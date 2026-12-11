@@ -242,7 +242,7 @@ export const SERVICES: Service[] = [
     title: 'Technische consultatie',
     shortBody:
       'Een inhoudelijke vraag over een model, motor of uitvoering? Je krijgt een onderbouwd antwoord op basis van ervaring en actuele marktkennis.',
-    image: '/images/hero-bmw.jpg',
+    image: '/images/diensten/technische-consultatie.avif',
     heroLines: ['Technische', 'consultatie'],
     tagline:
       'Inhoudelijke vragen, een onderbouwd antwoord. Zo kijken we verder dan de folder.',
@@ -340,7 +340,7 @@ export const SERVICES: Service[] = [
     title: 'Financiering',
     shortBody:
       'Een auto financieren zonder verrassingen. We vergelijken financieringsvormen onafhankelijk, rekenen de werkelijke maandkosten door en denken mee over de voorwaarden.',
-    image: '/images/over-ons/hero-street.jpg',
+    image: '/images/diensten/financiering.png',
     heroLines: ['Financiering'],
     tagline:
       'Financieren zonder kleine lettertjes. Zo vergelijken we de opties eerlijk en kies je de vorm die echt bij je past.',
