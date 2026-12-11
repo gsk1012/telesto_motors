@@ -2,11 +2,12 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import SplitHeading from './SplitHeading'
+import { useInView } from './useInView'
 
 /*
- * Cinematische homepage-hero rond één foto (BMW X5 op het ijs).
+ * Cinematische homepage-hero met wisselende foto's (crossfade, zelfde slides als voorheen).
  *
  * Lagen, van achter naar voor:
  *  1. Foto met drie geneste transforms (los van elkaar, anders botsen ze):
@@ -17,12 +18,45 @@ import SplitHeading from './SplitHeading'
  *  4. Tekst + CTA's.
  */
 
-const DESKTOP_SRC = '/images/hero/hero-bmw-x5-breed.webp'
-const MOBILE_SRC = '/images/hero/hero-bmw-x5-m.webp'
+type Slide = { src: string; mobileSrc: string; alt: string; desktopFocus: string; topShade?: boolean }
+
+const SLIDES: Slide[] = [
+  { src: '/images/hero/hero-bmw-x5-breed.webp', mobileSrc: '/images/hero/hero-bmw-x5-m.webp', alt: 'Zwarte BMW X5 rijdt door opwaaiende sneeuw tussen ijswanden', desktopFocus: 'object-[20%_center]' },
+  { src: '/images/hero/hero-tesla-desktop.webp', mobileSrc: '/images/hero/hero-tesla-m.webp', alt: 'Droomauto klaar voor overhandiging', desktopFocus: 'object-[50%_center]', topShade: true },
+  { src: '/images/hero/hero-mercedes-s-ver6.webp', mobileSrc: '/images/hero/hero-mercedes-s-m.webp', alt: 'Premium auto geselecteerd door Telesto', desktopFocus: 'object-[50%_center]' },
+  { src: '/images/hero/hero-mercedes-s-klasse-zoom2.webp', mobileSrc: '/images/diensten/mercedes-s-klasse.jpg', alt: 'Zwarte Mercedes-Benz S-Klasse van voren met verlichte koplampen', desktopFocus: 'object-right' },
+]
+
+const INTERVAL = 5000
 
 export default function HeroCinematic() {
   const sectionRef = useRef<HTMLElement>(null)
   const parallaxRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(sectionRef, '0px')
+  const [active, setActive] = useState(0)
+  // Slide 2+ pas laden als de pagina klaar is, zodat de eerste (LCP) niet concurreert.
+  const [preloadRest, setPreloadRest] = useState(false)
+
+  useEffect(() => {
+    const arm = () => setPreloadRest(true)
+    if (document.readyState === 'complete') {
+      const t = setTimeout(arm, 300)
+      return () => clearTimeout(t)
+    }
+    window.addEventListener('load', arm, { once: true })
+    const fallback = setTimeout(arm, 2500)
+    return () => {
+      window.removeEventListener('load', arm)
+      clearTimeout(fallback)
+    }
+  }, [])
+
+  // Wisselt alleen zolang de hero in beeld is.
+  useEffect(() => {
+    if (!preloadRest || !inView) return
+    const id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), INTERVAL)
+    return () => clearInterval(id)
+  }, [preloadRest, inView])
 
   // Parallax op de muis (alleen met een echte muis, niet bij reduced motion).
   useEffect(() => {
@@ -64,28 +98,42 @@ export default function HeroCinematic() {
       <div ref={parallaxRef} className="absolute -inset-4 will-change-transform">
         <div className="hero-intro absolute inset-0">
           <div className="hero-drift absolute inset-0">
-            {/* mobiel: foto omhoog geschoven zodat de auto bovenin staat en de tekst
-                eronder op donkere grond leesbaar is (niet over de grille) */}
-            <div className="absolute inset-x-0 top-[-30%] h-full md:hidden ls:hidden">
-              <Image
-                src={MOBILE_SRC}
-                alt="Zwarte BMW X5 rijdt door opwaaiende sneeuw tussen ijswanden"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-            </div>
-            <div className="absolute inset-0 hidden md:block ls:block">
-              <Image
-                src={DESKTOP_SRC}
-                alt="Zwarte BMW X5 rijdt door opwaaiende sneeuw tussen ijswanden"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-[20%_center]"
-              />
-            </div>
+            {SLIDES.map((slide, i) =>
+              i > 0 && !preloadRest ? null : (
+                <div
+                  key={slide.src}
+                  className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+                  style={{ opacity: i === active ? 1 : 0 }}
+                  aria-hidden={i === active ? undefined : true}
+                >
+                  {/* mobiel: foto omhoog geschoven zodat de auto bovenin staat en de tekst
+                      eronder op donkere grond leesbaar is (niet over de grille) */}
+                  <div className="absolute inset-x-0 top-[-30%] h-full md:hidden ls:hidden">
+                    <Image
+                      src={slide.mobileSrc}
+                      alt={slide.alt}
+                      fill
+                      priority={i === 0}
+                      sizes="100vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <div className="absolute inset-0 hidden md:block ls:block">
+                    <Image
+                      src={slide.src}
+                      alt=""
+                      fill
+                      priority={i === 0}
+                      sizes="100vw"
+                      className={`object-cover ${slide.desktopFocus}`}
+                    />
+                  </div>
+                  {slide.topShade && (
+                    <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/40 to-transparent md:h-56" />
+                  )}
+                </div>
+              ),
+            )}
           </div>
         </div>
       </div>
