@@ -88,6 +88,18 @@ export default function Footer() {
           <CookieSettingsButton />
         </div>
       </div>
+
+      <p className="mx-auto mt-4 max-w-container px-6 text-center text-xs text-white/40">
+        Gebouwd door{' '}
+        <a
+          href="https://bluestardevelopment.nl/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white/55 transition-colors hover:text-white/80"
+        >
+          BlueStar Development
+        </a>
+      </p>
     </footer>
   )
 }
