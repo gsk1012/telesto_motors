@@ -8,7 +8,7 @@ const config: Config = {
         cream: "#F7F0EC",
         paper: "#FDFAF6",
         bronze: "#A68463",
-        "bronze-dark": "#8C6E50",
+        "bronze-dark": "#7A5F42",
         ink: "#111111",
         charcoal: "#191D23",
         footer: "#14181E",

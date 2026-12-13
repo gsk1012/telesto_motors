@@ -42,6 +42,14 @@ export default function CalendlyWidget({ active = true }: { active?: boolean }) 
           >
             Cookie-instellingen
           </button>
+          <a
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-ink/70 underline underline-offset-2 transition-colors hover:text-ink"
+          >
+            Open de agenda op Calendly (nieuw tabblad)
+          </a>
         </div>
       </div>
     )

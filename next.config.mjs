@@ -15,22 +15,22 @@ const nextConfig = {
   // Bespaart een paar honderd bytes per response en scheelt een render-stap.
   poweredByHeader: false,
   async headers() {
-    // CSP staat eerst op "report-only": schendingen verschijnen in de browserconsole
-    // zonder iets te blokkeren. Zet hem op "Content-Security-Policy" zodra een
-    // rondje door de site geen meldingen meer geeft. frame-ancestors werkt niet in
-    // report-only, daarom blokkeert X-Frame-Options het insluiten alvast.
+    // CSP wordt afgedwongen. 'unsafe-eval' is alleen voor `next dev` nodig.
+    const isDev = process.env.NODE_ENV !== "production";
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
+      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
       "font-src 'self' data:",
       "media-src 'self'",
       "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
       "frame-src https://calendly.com https://assets.calendly.com",
+      "frame-ancestors 'none'",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
+      "upgrade-insecure-requests",
     ].join("; ");
     return [
       {
@@ -40,7 +40,8 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          { key: "Content-Security-Policy-Report-Only", value: csp },
+          { key: "Content-Security-Policy", value: csp },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
         ],
       },
       {

@@ -199,7 +199,7 @@ export default function Home() {
                 </a>
                 <Link
                   href="/over-ons"
-                  className="btn-label group inline-flex items-center gap-1.5 text-sm font-semibold text-bronze transition-colors hover:text-bronze-dark"
+                  className="btn-label group inline-flex items-center gap-1.5 text-sm font-semibold text-bronze-dark transition-colors hover:text-ink"
                 >
                   Meer over ons
                   <svg className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">

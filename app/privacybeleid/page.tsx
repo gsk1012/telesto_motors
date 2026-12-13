@@ -29,10 +29,6 @@ export const metadata: Metadata = {
   title: 'Privacybeleid',
   description:
     'Welke persoonsgegevens Telesto Motors verwerkt, waarvoor, met wie wij ze delen, hoe lang wij ze bewaren en welke rechten u heeft.',
-  robots: {
-    index: false,
-    follow: true,
-  },
   alternates: {
     canonical: `${SITE_URL}/privacybeleid`,
   },
@@ -74,8 +70,8 @@ export default function PrivacybeleidPage() {
             <Block title="Wie zijn wij?">
               <p>
                 Telesto Motors (KvK-nummer 94648042) is verantwoordelijk voor de verwerking van uw gegevens. Contact:{' '}
-                <a href="mailto:info@telestomotors.nl" className="text-bronze hover:underline">info@telestomotors.nl</a> of{' '}
-                <a href="tel:+31620779977" className="text-bronze hover:underline">+31 (0)6 20 77 99 77</a>.
+                <a href="mailto:info@telestomotors.nl" className="text-bronze-dark underline-offset-2 hover:underline">info@telestomotors.nl</a> of{' '}
+                <a href="tel:+31620779977" className="text-bronze-dark underline-offset-2 hover:underline">+31 (0)6 20 77 99 77</a>.
               </p>
             </Block>
 
@@ -87,7 +83,7 @@ export default function PrivacybeleidPage() {
                 dienst uit te voeren en de website te beveiligen. Grondslagen: uitvoering van een
                 overeenkomst of uw verzoek, ons gerechtvaardigd belang en een wettelijke verplichting.
                 Voor analytische cookies en externe diensten vragen wij uw toestemming, zie ons{' '}
-                <a href="/cookiebeleid" className="text-bronze hover:underline">cookiebeleid</a>.
+                <a href="/cookiebeleid" className="text-bronze-dark underline-offset-2 hover:underline">cookiebeleid</a>.
               </p>
               <p>
                 Wij gebruiken uw gegevens niet voor reclame en nemen geen besluiten die uitsluitend op
@@ -97,27 +93,42 @@ export default function PrivacybeleidPage() {
 
             <Block title="Met wie delen wij uw gegevens?">
               <p>
-                Wij verkopen uw gegevens nooit. Wij delen gegevens met partijen die ons helpen bij onze
-                dienstverlening, zoals onze e-mailprovider, hostingpartij, afsprakentool en
-                betrouwbare aanbieders voor het verzenden van formulieren, met afspraken over de
-                bescherming van uw gegevens. Verwerking buiten de EER gebeurt met passende waarborgen.
-                Verder verstrekken wij gegevens alleen als de wet dat verplicht.
+                Wij verkopen uw gegevens nooit. Wij delen gegevens alleen met partijen die ons helpen
+                bij onze dienstverlening, met afspraken over de bescherming van uw gegevens:
+              </p>
+              <List items={[
+                'Resend: verstuurt de e-mail met uw bericht uit het contactformulier naar ons.',
+                'Google Analytics (Google): anonieme bezoekstatistieken. Alleen na uw toestemming.',
+                'Calendly: de afspraakagenda. Wordt pas geladen na uw toestemming en kan eigen cookies plaatsen.',
+                'Behold: levert de Instagram-feed die wij op de website tonen. Daarbij delen wij geen gegevens uit uw formulier.',
+                'WhatsApp (Meta): als u ons via WhatsApp benadert, verwerkt WhatsApp uw telefoonnummer en bericht volgens eigen voorwaarden.',
+                'Onze hostingpartij: zorgt dat de website bereikbaar is.',
+              ]} />
+              <p>
+                Sommige van deze partijen, zoals Google, Calendly en Resend, kunnen gegevens
+                verwerken in de Verenigde Staten, dus buiten de EER. Dat gebeurt alleen op basis van
+                een adequaatheidsbesluit van de Europese Commissie of van standaardcontractbepalingen,
+                zodat uw gegevens ook daar passend worden beschermd. Verder verstrekken wij gegevens
+                alleen als de wet dat verplicht.
               </p>
             </Block>
 
             <Block title="Bewaartermijn">
               <p>
                 Wij bewaren gegevens niet langer dan nodig, in de regel maximaal twaalf maanden na het
-                laatste contact, tenzij de wet een langere bewaartermijn voorschrijft.
+                laatste contact, tenzij de wet een langere bewaartermijn voorschrijft. Gegevens van
+                een contactverzoek dat niet tot een overeenkomst leidt, bewaren wij dus niet langer
+                dan dat. Voor Google Analytics geldt een bewaartermijn van maximaal 2 jaar, zie ons{' '}
+                <a href="/cookiebeleid" className="text-bronze-dark underline-offset-2 hover:underline">cookiebeleid</a>.
               </p>
             </Block>
 
             <Block title="Uw rechten">
               <p>
                 U heeft recht op inzage, correctie, verwijdering, beperking, bezwaar en overdracht van
-                uw gegevens, en u kunt gegeven toestemming altijd intrekken. Dien een verzoek in via
-                <a href="mailto:info@telestomotors.nl" className="text-bronze hover:underline">info@telestomotors.nl</a>; wij reageren binnen één maand. Een klacht kunt u indienen bij de{' '}
-                <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer" className="text-bronze hover:underline">
+                uw gegevens, en u kunt gegeven toestemming altijd intrekken. Dien een verzoek in via{' '}
+                <a href="mailto:info@telestomotors.nl" className="text-bronze-dark underline-offset-2 hover:underline">info@telestomotors.nl</a>; wij reageren binnen één maand. Een klacht kunt u indienen bij de{' '}
+                <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer" className="text-bronze-dark underline-offset-2 hover:underline">
                   Autoriteit Persoonsgegevens
                 </a>.
               </p>

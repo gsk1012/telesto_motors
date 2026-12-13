@@ -19,7 +19,7 @@ export const QUICK_NAV: NavLink[] = [
 ]
 
 /** Contact- en socialgegevens voor de navigatie. */
-export const PHONE_DISPLAY = '+31 6 20779977'
+export const PHONE_DISPLAY = '+31 (0)6 20 77 99 77'
 export const PHONE_HREF = 'tel:+31620779977'
 export const INSTAGRAM_HREF = 'https://www.instagram.com/telesto.motors'
 export const FACEBOOK_HREF = 'https://www.facebook.com/profile.php?id=61596256141311'

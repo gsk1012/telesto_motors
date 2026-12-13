@@ -9,7 +9,11 @@ import { NextResponse } from 'next/server'
 const MAX = 2000
 
 // Alleen verzoeken vanaf onze eigen site (en lokale/preview-omgevingen) accepteren.
-const ALLOWED_ORIGIN = /^https?:\/\/((www\.)?telestomotors\.nl|localhost(:\d+)?|[a-z0-9-]+\.vercel\.app)$/
+const ALLOWED_ORIGIN = /^(https:\/\/((www\.)?telestomotors\.nl|[a-z0-9-]+\.vercel\.app)|http:\/\/localhost(:\d+)?)$/
+
+// Strikte e-mailvalidatie: sluit '?', '&' en '%' uit zodat het adres niet als
+// mailto-parameter (bv. verborgen bcc) in de antwoordknop kan lekken.
+const EMAIL = /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/
 
 // Eenvoudige limiet per IP. Geheugen is per serverinstantie, dus dit is een eerste
 // rem; een firewallregel (bv. Vercel WAF) is de stevigere laag.
@@ -72,7 +76,7 @@ export async function POST(req: Request) {
 
   const naam = clean(body.naam)
   const email = clean(body.email)
-  if (!naam || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!naam || email.length > 254 || !EMAIL.test(email)) {
     return NextResponse.json({ error: 'Naam en geldig e-mailadres zijn verplicht' }, { status: 400 })
   }
 

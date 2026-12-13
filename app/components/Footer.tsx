@@ -1,4 +1,5 @@
 import { DEFAULT_NAV } from './nav'
+import CookieSettingsButton from './CookieSettingsButton'
 import { SERVICES } from '../diensten/services'
 
 export default function Footer() {
@@ -83,6 +84,8 @@ export default function Footer() {
           <a href="/cookiebeleid" className="transition-colors hover:text-white/70">
             Cookiebeleid
           </a>
+          <span className="text-white/20">·</span>
+          <CookieSettingsButton />
         </div>
       </div>
     </footer>

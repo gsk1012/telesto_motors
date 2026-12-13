@@ -16,7 +16,7 @@ import { type FaqItem } from '../components/FaqAccordion'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Neem contact op met Telesto Motors: stel je vraag via het formulier, plan een vrijblijvende kennismaking, of bel, app of mail ons. Reactie binnen één werkdag.',
+    'Neem contact op met Telesto Motors: stel je vraag via het formulier, plan een vrijblijvende kennismaking of bel, app of mail ons. Reactie binnen één werkdag.',
   keywords: [
     'contact Telesto Motors',
     'autoadviseur contact',

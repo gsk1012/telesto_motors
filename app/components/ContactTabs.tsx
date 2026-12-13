@@ -69,18 +69,22 @@ export default function ContactTabs() {
         active === 'bericht' ? 'max-w-2xl' : 'max-w-5xl'
       }`}
     >
-      <div className="mb-8 flex gap-1 rounded-full bg-ink/6 p-1">
+      <div role="tablist" aria-label="Contactmogelijkheden" className="mb-8 flex gap-1 rounded-full bg-ink/6 p-1">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             type="button"
+            role="tab"
+            id={`tab-${tab.id}`}
+            aria-selected={active === tab.id}
+            aria-controls={`panel-${tab.id}`}
             onClick={() => handleSelect(tab.id)}
             onPointerEnter={tab.id === 'afspraak' ? warmCalendly : undefined}
             onFocus={tab.id === 'afspraak' ? warmCalendly : undefined}
             className={`btn-label flex-1 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 ${
               active === tab.id
                 ? 'bg-paper text-ink shadow-sm'
-                : 'text-ink/50 hover:text-ink/80'
+                : 'text-ink/60 hover:text-ink/80'
             }`}
           >
             {tab.label}
@@ -91,10 +95,20 @@ export default function ContactTabs() {
       {/* Het formulier blijft gemount; Calendly komt er pas bij zodra die tab
           voor het eerst wordt geopend en blijft daarna staan. */}
       <div ref={panelRef} className="scroll-mt-28">
-        <div className={active === 'afspraak' ? 'block' : 'hidden'}>
+        <div
+          role="tabpanel"
+          id="panel-afspraak"
+          aria-labelledby="tab-afspraak"
+          className={active === 'afspraak' ? 'block' : 'hidden'}
+        >
           <CalendlyWidget active={calendarArmed} />
         </div>
-        <div className={active === 'bericht' ? 'block' : 'hidden'}>
+        <div
+          role="tabpanel"
+          id="panel-bericht"
+          aria-labelledby="tab-bericht"
+          className={active === 'bericht' ? 'block' : 'hidden'}
+        >
           <ContactForm />
         </div>
       </div>

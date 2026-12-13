@@ -88,9 +88,9 @@ export const SERVICES: Service[] = [
     packages: ['Elite', 'Deluxe', 'Excellent'],
     packageNote:
       'Autoselectie is de basis van elk traject en zit daarom in alle drie de pakketten.',
-    metaTitle: 'Auto laten zoeken: persoonlijke autoselectie',
+    metaTitle: 'Auto laten zoeken: autoselectie',
     metaDescription:
-      'Auto laten zoeken? Zo vindt Telesto Motors objectief de auto die past bij jouw leven, wensen en budget. Onafhankelijk, zonder merkbinding, onderdeel van elk pakket.',
+      'Auto laten zoeken? Telesto Motors vindt objectief de auto die past bij jouw leven, wensen en budget. Onafhankelijk en zonder merkbinding.',
     faqs: [
       {
         question: 'Wat is persoonlijke autoselectie?',
@@ -156,7 +156,7 @@ export const SERVICES: Service[] = [
       'De technische keuring is onderdeel van Telesto Excellent, het pakket waarin we de aankoop volledig voor je regelen.',
     metaTitle: 'Aankoopkeuring auto: technische keuring',
     metaDescription:
-      'Aankoopkeuring van je auto door Telesto Motors: motor, elektronica, historie en accugezondheid gecontroleerd vóór je koopt. Onderdeel van Telesto Excellent.',
+      'Aankoopkeuring van je auto door Telesto Motors: motor, elektronica, historie en accugezondheid gecontroleerd vóór je koopt. Onderdeel van Excellent.',
     faqs: [
       {
         question: 'Wat controleert Telesto bij een aankoopkeuring?',
@@ -287,7 +287,7 @@ export const SERVICES: Service[] = [
     packages: ['Elite', 'Deluxe', 'Excellent'],
     packageNote:
       'Begeleiding zit in elk pakket en groeit mee: van gericht advies bij Elite tot begeleiding tot en met de overdracht bij Excellent.',
-    metaTitle: 'Aankoopbegeleiding auto, online of op locatie',
+    metaTitle: 'Aankoopbegeleiding auto, online of ter plaatse',
     metaDescription:
       'Zo begeleidt Telesto Motors je online of op locatie door het aankooptraject, met één vast aanspreekpunt. Onderdeel van elk pakket.',
     faqs: [

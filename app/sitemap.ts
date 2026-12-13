@@ -40,6 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     {
+      url: `${SITE_URL}/privacybeleid`,
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
       url: `${SITE_URL}/cookiebeleid`,
       changeFrequency: 'yearly',
       priority: 0.2,

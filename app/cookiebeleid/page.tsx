@@ -63,7 +63,7 @@ export default function CookiebeleidPage() {
             <p className="text-sm leading-relaxed text-ink/65">
               Telesto Motors gebruikt cookies en vergelijkbare technieken. Hieronder leest u welke,
               waarvoor en hoe u uw keuze wijzigt. Meer over uw gegevens leest u in ons{' '}
-              <a href="/privacybeleid" className="text-bronze hover:underline">privacybeleid</a>.
+              <a href="/privacybeleid" className="text-bronze-dark underline-offset-2 hover:underline">privacybeleid</a>.
             </p>
 
             <Block title="Welke cookies gebruiken wij?">
@@ -78,14 +78,14 @@ export default function CookiebeleidPage() {
             <Block title="Uw keuze wijzigen">
               <p>
                 U kunt uw keuze op elk moment aanpassen of intrekken via het cookie-icoon linksonder
-                op elke pagina. U kunt cookies ook verwijderen in uw browser.
+                of de knop Cookie-instellingen onderaan op elke pagina. U kunt cookies ook verwijderen in uw browser.
               </p>
             </Block>
 
             <Block title="Vragen">
               <p>
                 Vragen over dit beleid? Mail ons via{' '}
-                <a href="mailto:info@telestomotors.nl" className="text-bronze hover:underline">info@telestomotors.nl</a>.
+                <a href="mailto:info@telestomotors.nl" className="text-bronze-dark underline-offset-2 hover:underline">info@telestomotors.nl</a>.
               </p>
             </Block>
 

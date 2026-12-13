@@ -8,7 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "next": "^15.5.19",
+    "next": "^15.5.29",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "server-only": "^0.0.1"
@@ -20,8 +20,11 @@
     "ffmpeg-static": "^5.3.0",
     "ffprobe-static": "^3.1.0",
     "playwright": "^1.49.0",
-    "postcss": "^8.5.1",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.17",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   }
 }

@@ -16,7 +16,7 @@ import ServicePanels from './ServicePanels'
 export const metadata: Metadata = {
   title: 'Diensten',
   description:
-    'Van persoonlijk advies en technische keuring tot prijsonderhandeling, begeleiding en EV-advies. Alle diensten van Telesto Motors, jouw onafhankelijke autoadviseur.',
+    'Van persoonlijk advies en technische keuring tot prijsonderhandeling, begeleiding en EV-advies. Alle diensten van Telesto Motors, onafhankelijk autoadviseur.',
   alternates: { canonical: `${SITE_URL}/diensten` },
   openGraph: {
     type: 'website',

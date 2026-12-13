@@ -105,6 +105,7 @@ export default async function ServicePage({
     areaServed: { '@type': 'Country', name: 'Nederland' },
     provider: {
       '@type': 'LocalBusiness',
+      '@id': SITE_URL,
       name: 'Telesto Motors',
       url: SITE_URL,
     },
