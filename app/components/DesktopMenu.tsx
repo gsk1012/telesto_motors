@@ -56,17 +56,17 @@ export default function DesktopMenu({ links, logoHref = '/', ctaHref = '#contact
       {/* Drie balken die op open naar een X morphen */}
       <span aria-hidden className="relative flex h-3.5 w-5 flex-col justify-between">
         <span
-          className={`h-[2px] w-full rounded-full bg-bronze transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          className={`h-[2px] w-full rounded-full bg-bronze transition-transform duration-[800ms] ease-in-out motion-reduce:transition-none ${
             open ? 'translate-y-[6px] rotate-45' : ''
           }`}
         />
         <span
-          className={`h-[2px] w-full rounded-full bg-bronze transition-opacity duration-200 motion-reduce:transition-none ${
+          className={`h-[2px] w-full rounded-full bg-bronze transition-opacity duration-[550ms] ease-in-out motion-reduce:transition-none ${
             open ? 'opacity-0' : 'opacity-100'
           }`}
         />
         <span
-          className={`h-[2px] w-full rounded-full bg-bronze transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          className={`h-[2px] w-full rounded-full bg-bronze transition-transform duration-[800ms] ease-in-out motion-reduce:transition-none ${
             open ? '-translate-y-[6px] -rotate-45' : ''
           }`}
         />
@@ -116,12 +116,12 @@ export default function DesktopMenu({ links, logoHref = '/', ctaHref = '#contact
                       href={item.href}
                       onClick={() => setOpen(false)}
                       style={{
-                        transitionProperty: 'opacity, transform, color',
-                        transitionDuration: '900ms, 900ms, 250ms',
+                        transitionProperty: 'opacity, transform, color, text-shadow',
+                        transitionDuration: '900ms, 900ms, 250ms, 250ms',
                         transitionTimingFunction: 'cubic-bezier(0.22,1,0.36,1)',
-                        transitionDelay: open ? `${250 + i * 130}ms, ${250 + i * 130}ms, 0ms` : '0ms',
+                        transitionDelay: open ? `${250 + i * 130}ms, ${250 + i * 130}ms, 0ms, 0ms` : '0ms',
                       }}
-                      className={`border-b border-white/10 py-4 text-xl font-medium uppercase tracking-wide text-white/75 hover:text-bronze last:border-0 motion-reduce:transition-none ${
+                      className={`link-glow py-4 text-lg font-medium uppercase tracking-wide text-white/75 hover:text-bronze focus-visible:text-bronze motion-reduce:!transition-none ${
                         open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
                       }`}
                     >

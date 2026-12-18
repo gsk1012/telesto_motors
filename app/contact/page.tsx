@@ -302,10 +302,10 @@ export default function ContactPage() {
             />
             <div className="absolute inset-x-0 top-0 px-6 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pt-24 xl:px-20 ls:px-6 ls:pt-12">
               <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
-                Direct contact
+                Persoonlijk contact
               </p>
               <SplitHeading
-                lines={['Liever direct', 'contact?']}
+                lines={['Zullen we', 'kennismaken?']}
                 className="mt-3 font-serif text-4xl/[1.3] font-light uppercase text-white sm:text-5xl/[1.3] ls:text-3xl/[1.25]"
               />
               <p className="animate-on-scroll mt-5 max-w-md text-lg leading-relaxed text-white/75 ls:mt-3 ls:text-base" data-delay="0.1s">
@@ -318,7 +318,7 @@ export default function ContactPage() {
           {/* Rechts: alle contactinformatie */}
           <div className="flex flex-col justify-center px-6 py-16 sm:py-20 lg:py-24 lg:pl-14 lg:pr-16 xl:pl-20 xl:pr-20 ls:py-12">
             <p className="animate-on-scroll text-lg font-semibold uppercase tracking-widest text-bronze" data-delay="0s">
-              Neem contact op
+              Liever direct contact?
             </p>
             <div className="mt-5 flex max-w-lg flex-col gap-3">
               {CHANNELS.map((channel, i) => (

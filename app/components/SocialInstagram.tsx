@@ -1,5 +1,5 @@
 import InstagramSlider from "./InstagramSlider";
-import { getInstagramPosts, IG_URL, type InstagramPost } from "../lib/instagram";
+import { getInstagramFeed, IG_URL, type InstagramPost } from "../lib/instagram";
 
 /*
  * Fallback: lokale vierkanten in public/images/instagram/. Deze worden getoond
@@ -15,7 +15,7 @@ const FALLBACK: InstagramPost[] = [
 ];
 
 export default async function SocialInstagram() {
-  const live = await getInstagramPosts();
-  const posts = live && live.length ? live : FALLBACK;
-  return <InstagramSlider posts={posts} />;
+  const live = await getInstagramFeed();
+  const posts = live?.posts.length ? live.posts : FALLBACK;
+  return <InstagramSlider posts={posts} profile={live?.profile} />;
 }

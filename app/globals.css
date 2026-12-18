@@ -131,6 +131,11 @@ body {
   animation: marquee 80s linear infinite;
 }
 
+.link-glow:hover,
+.link-glow:focus-visible {
+  text-shadow: 0 0 12px rgb(198 168 122 / 55%);
+}
+
 /* ===== Cinematische hero (HeroCinematic) ===== */
 .text-gold-gradient {
   background-image: linear-gradient(90deg, #ffffff 0%, #e2c99f 45%, #c6a87a 100%);
@@ -140,19 +145,28 @@ body {
   color: transparent;
 }
 
-/* foto stelt scherp: van wazig/donker en ingezoomd naar rust */
+/* De eerste foto stelt scherp terwijl de auto naar voren komt. */
 @keyframes heroIntro {
-  from { transform: scale(1.16); filter: blur(10px) brightness(0.45); }
-  to   { transform: scale(1.04); filter: blur(0) brightness(1); }
+  from { filter: blur(10px) brightness(0.45); }
+  to   { filter: blur(0) brightness(1); }
 }
 .hero-intro { animation: heroIntro 2.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* daarna een trage camera-drift */
-@keyframes heroDrift {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to   { transform: scale(1.045) translate3d(-1.2%, -0.6%, 0); }
+@keyframes heroApproach {
+  from { transform: scale(1); }
+  to   { transform: scale(1.035); }
 }
-.hero-drift { animation: heroDrift 26s ease-in-out 2.8s infinite alternate; }
+/* Houd de eindpositie vast terwijl de slide uitfadet. */
+.hero-photo { transform: scale(1.035); }
+.hero-slide:not([aria-hidden]) .hero-photo { animation: heroApproach 4s ease-out both; }
+
+.hero-logo {
+  translate: -50% -50%;
+  filter: drop-shadow(1px 1px 0 #805a33)
+    drop-shadow(1px 1px 0 #52321d)
+    drop-shadow(2px 2px 0 #302219)
+    drop-shadow(0 10px 12px rgb(22 15 10 / 65%));
+}
 
 @keyframes heroMist {
   from { transform: translate3d(-10%, 0, 0); }
@@ -161,12 +175,12 @@ body {
 .hero-mist { animation: heroMist 34s ease-in-out infinite alternate; }
 
 /* HeroCinematic zet data-offscreen zodra de hero uit beeld is gescrold. */
-[data-offscreen] .hero-drift,
+[data-offscreen] .hero-photo,
 [data-offscreen] .hero-mist { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-intro,
-  .hero-drift,
+  .hero-photo,
   .hero-mist {
     animation: none !important;
     opacity: 1 !important;

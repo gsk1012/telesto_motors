@@ -257,7 +257,7 @@ export default async function ServicePage({
 
             {/* Frosted checklist hangs over the photo's lower edge */}
             <div
-              className="animate-on-scroll relative z-10 mx-4 -mt-28 rounded-3xl bg-[#22262E]/75 p-7 ring-1 ring-white/15 backdrop-blur-xl sm:mx-10 sm:-mt-32 sm:p-8 lg:mx-0 lg:-mt-40 lg:w-[72%] ls:mx-3 ls:-mt-24 ls:p-5"
+              className="animate-on-scroll relative z-10 mx-4 -mt-28 rounded-3xl bg-[#22262E]/40 p-7 ring-1 ring-white/15 backdrop-blur-sm sm:mx-10 sm:-mt-32 sm:p-8 lg:mx-0 lg:-mt-40 lg:w-[72%] ls:mx-3 ls:-mt-24 ls:p-5"
               data-delay="0.3s"
               style={{ boxShadow: '0 30px 80px -30px rgba(0,0,0,0.7), inset 0 0 30px 0 rgba(166,132,99,0.12)' }}
             >

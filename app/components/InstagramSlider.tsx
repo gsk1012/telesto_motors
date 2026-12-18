@@ -2,23 +2,16 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { InstagramPost } from "../lib/instagram";
+import type { InstagramPost, InstagramProfile } from "../lib/instagram";
 import SplitHeading from "./SplitHeading";
 import { useInView } from "./useInView";
 
-const IG_URL = "https://www.instagram.com/telesto.motors";
+import { InstagramGlyph } from "./SocialIcons";
+import { INSTAGRAM_HREF as IG_URL } from "./nav";
 
-function InstagramGlyph({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.42.56.21.96.47 1.38.89.42.42.68.82.89 1.38.17.43.37 1.06.42 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.42 2.23-.21.56-.47.96-.89 1.38-.42.42-.82.68-1.38.89-.43.17-1.06.37-2.23.42-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.42a3.71 3.71 0 0 1-1.38-.89 3.71 3.71 0 0 1-.89-1.38c-.17-.43-.37-1.06-.42-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.42-2.23.21-.56.47-.96.89-1.38.42-.42.82-.68 1.38-.89.43-.17 1.06-.37 2.23-.42 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.36 2.67.94 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.89 5.89 0 0 0 2.12-1.38 5.89 5.89 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.89 5.89 0 0 0-1.38-2.12A5.89 5.89 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z" />
-      <path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4z" />
-      <circle cx="18.41" cy="5.59" r="1.44" />
-    </svg>
-  );
-}
+const formatCount = new Intl.NumberFormat("nl-NL");
 
-export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
+export default function InstagramSlider({ posts, profile }: { posts: InstagramPost[]; profile?: InstagramProfile }) {
   const base = posts.length;
   // Drie sets achter elkaar zodat de slider naadloos kan doorlopen (oneindig).
   const loop = [...posts, ...posts, ...posts];
@@ -29,21 +22,19 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(base); // start in de middelste set
   const [slideW, setSlideW] = useState(0);
-  // Aantal tegelijk zichtbare slides; de middelste wordt iets uitgelicht (vanaf 3).
-  const [visible, setVisible] = useState(1);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState<string>();
+  const avatarUrl = profile?.profilePictureUrl;
+  const profilePicture = avatarUrl?.startsWith("https://") && avatarUrl !== failedAvatarUrl ? avatarUrl : undefined;
 
   // Breedte van één slide meten (incl. tussenruimte) — robuust bij elke breakpoint.
   useEffect(() => {
     const measure = () => {
       const first = trackRef.current?.children[0] as HTMLElement | undefined;
       if (first) {
-        const w = first.getBoundingClientRect().width;
-        setSlideW(w);
-        const viewport = trackRef.current?.parentElement?.clientWidth ?? 0;
-        setVisible(w > 0 ? Math.round(viewport / w) : 1);
+        setSlideW(first.getBoundingClientRect().width);
       }
     };
     measure();
@@ -63,7 +54,8 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
   const prev = useCallback(() => setIndex((i) => i - 1), []);
 
   // Naadloze wrap: na de overgang terugspringen naar de gelijkwaardige echte set.
-  const onTransitionEnd = () => {
+  const onTransitionEnd = (event: React.TransitionEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
     if (index >= base * 2 || index < base) {
       setAnimate(false);
       setIndex(base + (((index - base) % base) + base) % base);
@@ -119,18 +111,48 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
           lines={['Bekijk onze socials']}
           className="mt-2 font-serif text-3xl font-light uppercase leading-tight text-white sm:text-4xl lg:text-5xl"
         />
-        <a
-          href={IG_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="animate-on-scroll mt-2 inline-block text-base font-medium text-bronze transition-colors hover:text-white sm:text-lg"
-          data-delay="0.18s"
-        >
-          @telesto.motors
-        </a>
+        <div className="animate-on-scroll mx-auto mt-5 flex w-fit flex-wrap items-center justify-center gap-x-6 gap-y-3" data-delay="0.18s">
+          <a
+            href={IG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-glow flex items-center gap-3 text-left transition-colors hover:text-white"
+          >
+            <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#20242B] ring-1 ring-bronze/60">
+              <Image
+                src={profilePicture ?? "/images/telesto-logo-color.svg"}
+                alt=""
+                fill
+                unoptimized
+                onError={profilePicture ? () => setFailedAvatarUrl(profilePicture) : undefined}
+                className={profilePicture ? "object-cover" : "object-contain p-1.5"}
+              />
+            </span>
+            <span>
+              <span className="block text-sm text-white/75">Telesto Motors</span>
+              <span className="block text-base font-medium text-bronze">@{profile?.username || "telesto.motors"}</span>
+            </span>
+          </a>
+          {(typeof profile?.followersCount === "number" || typeof profile?.followsCount === "number") && (
+            <dl className="flex gap-5 text-left text-xs text-white/65">
+              {typeof profile.followersCount === "number" && (
+                <div className="flex flex-col-reverse">
+                  <dt>Volgers</dt>
+                  <dd className="text-base font-medium text-white">{formatCount.format(profile.followersCount)}</dd>
+                </div>
+              )}
+              {typeof profile.followsCount === "number" && (
+                <div className="flex flex-col-reverse">
+                  <dt>Volgend</dt>
+                  <dd className="text-base font-medium text-white">{formatCount.format(profile.followsCount)}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+        </div>
       </div>
 
-      {/* Full-bleed rij grote vierkanten die oneindig door-scrolt */}
+      {/* Full-bleed Instagram-kaarten */}
       <div
         className="relative"
         onMouseEnter={() => setPaused(true)}
@@ -146,7 +168,7 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
           <div
             ref={trackRef}
             onTransitionEnd={onTransitionEnd}
-            className="flex py-4 sm:py-10"
+            className="flex py-4"
             style={{
               transform: `translate3d(-${index * slideW}px, 0, 0)`,
               transition: animate
@@ -156,13 +178,10 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
           >
             {loop.map((post, i) => {
               const clone = i < base || i >= base * 2;
-              const featured = visible >= 3 && i === index + Math.floor(visible / 2);
               return (
                 <div
                   key={i}
-                  className={`relative w-[68%] shrink-0 px-1 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-1/3 sm:px-2 lg:w-1/5 lg:px-5 ${
-                    featured ? "z-10 scale-[1.18]" : "z-0 scale-100"
-                  }`}
+                  className="w-[68%] shrink-0 px-2 sm:w-1/3 sm:px-2.5 lg:w-1/5"
                   aria-hidden={clone}
                 >
                   <a
@@ -171,7 +190,7 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
                     rel="noopener noreferrer"
                     aria-label={post.alt || "Bekijk onze Instagram"}
                     tabIndex={clone ? -1 : 0}
-                    className="relative block aspect-square overflow-hidden border border-white/10 shadow-lg"
+                    className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-[#20242B] ring-1 ring-inset ring-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
                     draggable={false}
                   >
                     {/* Ook de Behold-URL's gaan door de Next-optimizer (host
@@ -181,10 +200,27 @@ export default function InstagramSlider({ posts }: { posts: InstagramPost[] }) {
                       src={post.src}
                       alt={post.alt}
                       fill
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
                       sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 68vw"
                       draggable={false}
                     />
+                    {post.isAlbum && (
+                      <span className="absolute right-3 top-3 rounded-md bg-black/50 p-1.5 text-white" title="Meerdere foto's" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="h-4 w-4">
+                          <rect x="3" y="3" width="13" height="13" rx="2" />
+                          <path d="M8 20h10a2 2 0 0 0 2-2V8" />
+                        </svg>
+                      </span>
+                    )}
+                    <div className="absolute inset-0 flex flex-col justify-end gap-3 bg-gradient-to-t from-[#101418] via-[#101418]/80 to-[#101418]/35 p-4 text-left text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none xl:p-5">
+                      {(typeof post.likeCount === "number" || typeof post.commentsCount === "number") && (
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-[#e2c99f]">
+                          {typeof post.likeCount === "number" && <span>{formatCount.format(post.likeCount)} likes</span>}
+                          {typeof post.commentsCount === "number" && <span>{formatCount.format(post.commentsCount)} reacties</span>}
+                        </div>
+                      )}
+                      <p className="line-clamp-5 whitespace-pre-line break-words text-sm leading-snug text-white/90">{post.caption || post.alt}</p>
+                    </div>
                   </a>
                 </div>
               );

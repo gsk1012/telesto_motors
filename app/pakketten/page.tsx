@@ -196,17 +196,12 @@ export default function PlansPage() {
             {PLANS.map((plan, i) => (
               <article
                 key={plan.tier}
-                className={`animate-on-scroll relative flex flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1.5 ${
+                className={`animate-on-scroll relative flex flex-col overflow-hidden rounded-2xl ring-1 transition-[translate,box-shadow] duration-300 ease-out hover:ring-bronze/70 motion-safe:hover:[translate:0_-0.5rem] motion-reduce:transition-none ${
                   plan.featured
-                    ? 'bg-[#22262E] ring-1 ring-bronze/60 lg:-my-4 z-10'
-                    : 'bg-[#20242B] ring-1 ring-white/10'
+                    ? 'z-10 bg-[#22262E] ring-bronze/60 shadow-[inset_0_0_26px_rgba(166,132,99,0.30),0_24px_60px_-12px_rgba(0,0,0,0.55)] hover:shadow-[inset_0_0_32px_rgba(166,132,99,0.40),0_28px_60px_-12px_rgba(0,0,0,0.65)] lg:-my-4'
+                    : 'bg-[#20242B] ring-white/10 hover:shadow-[0_20px_42px_-14px_rgba(0,0,0,0.65),0_0_24px_rgba(166,132,99,0.18)]'
                 }`}
                 data-delay={`${0.08 + i * 0.12}s`}
-                style={
-                  plan.featured
-                    ? { boxShadow: 'inset 0 0 26px 0 rgba(166,132,99,0.30), 0 24px 60px -12px rgba(0,0,0,0.55)' }
-                    : undefined
-                }
               >
                 <div className="flex flex-1 flex-col p-8">
                   {plan.featured ? (
@@ -225,11 +220,11 @@ export default function PlansPage() {
 
                   <ul className="mt-8 flex flex-col gap-3.5">
                     {plan.features.map((feature) => (
-                      <li key={feature.label} className="flex items-center gap-3">
+                      <li key={feature.label} className={`flex items-center gap-3 ${feature.included ? '' : 'opacity-50'}`}>
                         {feature.included ? <CheckIcon /> : <CrossIcon />}
                         <span className={`text-sm ${feature.included ? 'text-white/85' : 'text-white/40'}`}>
                           {FEATURE_HREF[feature.label] ? (
-                            <Link href={FEATURE_HREF[feature.label]} className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-bronze">
+                            <Link href={FEATURE_HREF[feature.label]} className="link-glow transition-[color,text-shadow] hover:text-bronze focus-visible:text-bronze motion-reduce:transition-none">
                               {feature.label}
                             </Link>
                           ) : (

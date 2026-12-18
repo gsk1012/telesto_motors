@@ -1,17 +1,16 @@
 'use client'
 
-import { getImageProps } from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import SplitHeading from './SplitHeading'
 import { useInView } from './useInView'
 
 /*
- * Cinematische homepage-hero met wisselende foto's (crossfade, zelfde slides als voorheen).
+ * Cinematische homepage-hero met wisselende foto's (crossfade).
  *
  * Lagen, van achter naar voor:
- *  1. Foto met drie geneste transforms (los van elkaar, anders botsen ze):
- *     parallax op de muis (JS) → intro "scherpstellen" (CSS) → trage drift (CSS).
+ *  1. Foto met een scherpstellende intro en een lichte zoom per slide.
  *  2. Kleurlagen: koude foto krijgt een warme bronsgloed + scrims voor leesbaarheid,
  *     onderaan naadloos verloop naar de merkenbalk (#191D23).
  *  3. Zachte mist die bij de opwaaiende sneeuw op de foto past.
@@ -19,13 +18,18 @@ import { useInView } from './useInView'
  */
 
 // `desktopFocus` staat voluit met md:/ls:-prefix, zodat Tailwind de classes in de broncode vindt.
-type Slide = { src: string; mobileSrc: string; alt: string; desktopFocus: string; topShade?: boolean }
+type Slide = {
+  src: string
+  mobileSrc?: string
+  alt: string
+  desktopFocus: string
+  logoSrc?: string
+}
 
 const SLIDES: Slide[] = [
   { src: '/images/hero/hero-bmw-x5-breed.webp', mobileSrc: '/images/hero/hero-bmw-x5-m.webp', alt: 'Zwarte BMW X5 rijdt door opwaaiende sneeuw tussen ijswanden', desktopFocus: 'md:object-[20%_center] ls:object-[20%_center]' },
-  { src: '/images/hero/hero-tesla-desktop.webp', mobileSrc: '/images/hero/hero-tesla-m.webp', alt: 'Droomauto klaar voor overhandiging', desktopFocus: 'md:object-[50%_center] ls:object-[50%_center]', topShade: true },
   { src: '/images/hero/hero-mercedes-s-ver6.webp', mobileSrc: '/images/hero/hero-mercedes-s-m.webp', alt: 'Premium auto geselecteerd door Telesto', desktopFocus: 'md:object-[50%_center] ls:object-[50%_center]' },
-  { src: '/images/hero/hero-mercedes-s-klasse-zoom2.webp', mobileSrc: '/images/diensten/mercedes-s-klasse.jpg', alt: 'Zwarte Mercedes-Benz S-Klasse van voren met verlichte koplampen', desktopFocus: 'md:object-right ls:object-right' },
+  { src: '/images/hero/hero-telesto-background.webp', alt: '', desktopFocus: '', logoSrc: '/images/telesto-logo-color.svg' },
 ]
 
 // Wanneer de brede foto geldt: vanaf md, en op een telefoon in liggende stand
@@ -42,10 +46,10 @@ function HeroPicture({ slide, first }: { slide: Slide; first: boolean }) {
   const common = { alt: slide.alt, fill: true, sizes: '100vw' } as const
   const priority = first ? ({ loading: 'eager', fetchPriority: 'high' } as const) : {}
   const { props: { srcSet: desktopSrcSet } } = getImageProps({ ...common, src: slide.src })
-  const { props: mobile } = getImageProps({ ...common, ...priority, src: slide.mobileSrc })
+  const { props: mobile } = getImageProps({ ...common, ...priority, src: slide.mobileSrc ?? slide.src })
   return (
     <picture>
-      <source media={DESKTOP_MEDIA} srcSet={desktopSrcSet} sizes="100vw" />
+      {slide.mobileSrc && <source media={DESKTOP_MEDIA} srcSet={desktopSrcSet} sizes="100vw" />}
       {/* eslint-disable-next-line jsx-a11y/alt-text -- alt zit in de props */}
       <img {...mobile} className={`object-cover object-center ${slide.desktopFocus}`} />
     </picture>
@@ -56,7 +60,6 @@ const INTERVAL = 5000
 
 export default function HeroCinematic() {
   const sectionRef = useRef<HTMLElement>(null)
-  const parallaxRef = useRef<HTMLDivElement>(null)
   const inView = useInView(sectionRef, '0px')
   const [active, setActive] = useState(0)
   // Slide 2+ pas laden als de pagina klaar is, zodat de eerste (LCP) niet concurreert.
@@ -83,45 +86,7 @@ export default function HeroCinematic() {
     return () => clearInterval(id)
   }, [preloadRest, inView])
 
-  // Parallax op de muis (alleen met een echte muis, niet bij reduced motion).
-  useEffect(() => {
-    const section = sectionRef.current
-    const layer = parallaxRef.current
-    if (!section || !layer) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-
-    // De loop draait alleen zolang de laag nog naar het doel beweegt. Staat de
-    // muis stil (of is de hero uit beeld), dan kost hij niets: geen 60 style-writes
-    // per seconde voor de hele duur van het bezoek.
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0
-    const tick = () => {
-      x += (tx - x) * 0.06
-      y += (ty - y) * 0.06
-      const settled = Math.abs(tx - x) < 0.01 && Math.abs(ty - y) < 0.01
-      if (settled) { x = tx; y = ty }
-      layer.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`
-      raf = settled ? 0 : requestAnimationFrame(tick)
-    }
-    const kick = () => { if (!raf) raf = requestAnimationFrame(tick) }
-    const onMove = (e: PointerEvent) => {
-      const r = section.getBoundingClientRect()
-      tx = ((e.clientX - r.left) / r.width - 0.5) * -18
-      ty = ((e.clientY - r.top) / r.height - 0.5) * -10
-      kick()
-    }
-    const onLeave = () => { tx = 0; ty = 0; kick() }
-    section.addEventListener('pointermove', onMove)
-    section.addEventListener('pointerleave', onLeave)
-    return () => {
-      section.removeEventListener('pointermove', onMove)
-      section.removeEventListener('pointerleave', onLeave)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-
-  // De eindeloze CSS-loops (camera-drift, mist) stilzetten zodra de hero uit
-  // beeld is; verderop op de pagina rekent de GPU anders gewoon door.
+  // Pauzeer de foto- en mistanimaties zodra de hero uit beeld is.
   useEffect(() => {
     sectionRef.current?.toggleAttribute('data-offscreen', !inView)
   }, [inView])
@@ -131,31 +96,33 @@ export default function HeroCinematic() {
       ref={sectionRef}
       className="relative isolate flex min-h-[max(82svh,640px)] w-full overflow-hidden bg-[#191D23] md:min-h-[88svh] ls:min-h-[100svh]"
     >
-      {/* ===== 1. Foto (parallax → intro → drift) ===== */}
-      <div ref={parallaxRef} className="absolute -inset-4 will-change-transform">
-        <div className="hero-intro absolute inset-0">
-          <div className="hero-drift absolute inset-0">
-            {SLIDES.map((slide, i) =>
-              i > 0 && !preloadRest ? null : (
-                <div
-                  key={slide.src}
-                  className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
-                  style={{ opacity: i === active ? 1 : 0 }}
-                  aria-hidden={i === active ? undefined : true}
-                >
-                  {/* mobiel: foto omhoog geschoven zodat de auto bovenin staat en de tekst
-                      eronder op donkere grond leesbaar is (niet over de grille) */}
-                  <div className="absolute inset-x-0 top-[-30%] h-full md:top-0 ls:top-0">
-                    <HeroPicture slide={slide} first={i === 0} />
-                  </div>
-                  {slide.topShade && (
-                    <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/40 to-transparent md:h-56" />
-                  )}
-                </div>
-              ),
-            )}
-          </div>
-        </div>
+      {/* ===== 1. Foto ===== */}
+      <div className="hero-intro absolute inset-0">
+        {SLIDES.map((slide, i) =>
+          i > 0 && !preloadRest ? null : (
+            <div
+              key={slide.src}
+              className="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out"
+              style={{ opacity: i === active ? 1 : 0 }}
+              aria-hidden={i === active ? undefined : true}
+            >
+              {/* mobiel: foto omhoog geschoven zodat de auto bovenin staat en de tekst
+                  eronder op donkere grond leesbaar is (niet over de grille) */}
+              <div className="hero-photo absolute inset-x-0 top-[-30%] h-full md:top-0 ls:top-0">
+                <HeroPicture slide={slide} first={i === 0} />
+                {slide.logoSrc && (
+                  <Image
+                    src={slide.logoSrc}
+                    alt="Telesto Motors"
+                    width={3240}
+                    height={2786}
+                    className="hero-logo absolute left-1/2 top-[59%] h-auto w-[min(38vw,11.5rem)] md:left-[76%] md:top-[48%] md:w-[min(24vw,21rem)] ls:left-[76%] ls:top-[48%] ls:w-[min(22vw,43svh)]"
+                  />
+                )}
+              </div>
+            </div>
+          ),
+        )}
       </div>
 
       {/* ===== 2. Kleur & leesbaarheid ===== */}

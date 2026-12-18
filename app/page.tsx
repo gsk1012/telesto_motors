@@ -126,7 +126,7 @@ export default function Home() {
       <PromiseShowcase />
 
       {/* ===== Kenmerken-balk (credentials) ===== */}
-      <CredentialsBar />
+      <CredentialsBar dark />
 
       {/* ===== Waarom Telesto ===== */}
       <section id="over" className="overflow-hidden bg-cream text-ink">

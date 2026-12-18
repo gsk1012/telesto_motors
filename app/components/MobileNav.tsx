@@ -20,7 +20,7 @@ interface MobileNavProps {
    diagonals, the middle bar fades out. */
 function BurgerBars({ open }: { open: boolean }) {
   const bar =
-    'absolute h-[3px] w-7 rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
+    'absolute h-[3px] w-7 rounded-full bg-current transition-[transform,opacity] duration-[800ms] ease-in-out motion-reduce:transition-none'
   return (
     <span aria-hidden="true" className="relative flex h-7 w-7 items-center justify-center">
       <span className={`${bar} ${open ? 'rotate-45' : '-translate-y-[8px]'}`} />
@@ -116,12 +116,12 @@ export default function MobileNav({
                       href={item.href}
                       onClick={closeMenu}
                       style={{
-                        transitionProperty: 'opacity, transform, color',
-                        transitionDuration: '900ms, 900ms, 250ms',
+                        transitionProperty: 'opacity, transform, color, text-shadow',
+                        transitionDuration: '900ms, 900ms, 250ms, 250ms',
                         transitionTimingFunction: 'cubic-bezier(0.22,1,0.36,1)',
-                        transitionDelay: open ? `${250 + i * 130}ms, ${250 + i * 130}ms, 0ms` : '0ms',
+                        transitionDelay: open ? `${250 + i * 130}ms, ${250 + i * 130}ms, 0ms, 0ms` : '0ms',
                       }}
-                      className={`border-b border-white/10 py-4 text-lg font-medium uppercase tracking-wide text-white/75 hover:text-bronze last:border-0 motion-reduce:transition-none ls:py-3 ls:text-base ls:[&:nth-child(3n)]:border-0 ${
+                      className={`link-glow py-4 text-base font-medium uppercase tracking-wide text-white/75 hover:text-bronze focus-visible:text-bronze motion-reduce:!transition-none ls:py-3 ls:text-[0.9375rem] ${
                         open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
                       }`}
                     >

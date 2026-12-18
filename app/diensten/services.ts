@@ -114,7 +114,8 @@ export const SERVICES: Service[] = [
     title: 'Technische keuring',
     shortBody:
       'Elk voertuig wordt grondig gekeurd voor aankoop. Zo weet je precies wat je koopt en kom je nooit voor verrassingen te staan.',
-    image: '/images/car-2.webp',
+    image: '/images/kenmerken/prijsonderhandeling-kaart.webp',
+    heroImage: '/images/kenmerken/prijsonderhandeling-banner-v2.webp',
     heroLines: ['Technische', 'keuring'],
     tagline:
       'Weten wat je koopt, vóór je betaalt. Zo brengen we de werkelijke staat van een auto in kaart.',
@@ -180,8 +181,7 @@ export const SERVICES: Service[] = [
     title: 'Prijsonderhandeling',
     shortBody:
       'Wij onderhandelen namens jou de scherpste prijs en voorwaarden. Jij profiteert van onze kennis van de markt.',
-    image: '/images/kenmerken/prijsonderhandeling-kaart.webp',
-    heroImage: '/images/kenmerken/prijsonderhandeling-banner-v2.webp',
+    image: '/images/car-2.webp',
     heroLines: ['Prijs\u00AD', 'onderhandeling'],
     tagline:
       'Nooit meer betalen dan een auto waard is. Zo zetten we onze marktkennis in voor de scherpste deal.',
@@ -317,8 +317,8 @@ export const SERVICES: Service[] = [
     heroLines: ['Technische', 'consultatie'],
     tagline:
       'Inhoudelijke vragen, een onderbouwd antwoord. Zo kijken we verder dan de folder.',
-    detailImage: '/images/kenmerken/veelzijdig.webp',
-    detailImageAlt: 'Telefoon met een auto op het scherm, autosleutel en een kop koffie op tafel',
+    detailImage: '/images/diensten/rode-range-rover-sport.webp',
+    detailImageAlt: 'Rode Range Rover Sport van voren in een garage',
     headline: ['Verder kijken', 'dan de folder'],
     intro:
       'Is deze motor betrouwbaar op termijn? Wat is een verstandige kilometerstand? Welke uitvoering houdt zijn waarde? Tijdens je traject kun je dit soort vragen altijd aan ons voorleggen.',
@@ -431,7 +431,7 @@ export const SERVICES: Service[] = [
       {
         question: 'Beoordelen jullie ook de accu van een gebruikte EV?',
         answer:
-          "Ja. Bij de technische keuring, onderdeel van Telesto Excellent, controleren we ook het accupakket van elektrische en hybride auto's.",
+          "Ja. Bij de technische keuring, onderdeel van Telesto Excellent, controleren we ook de accuslijtage en accugarantie van elektrische en hybride auto's.",
       },
       {
         question: 'Zit EV- en hybride-advies in elk pakket?',

@@ -167,7 +167,7 @@ export default function PromiseShowcase() {
                         </p>
                         <a
                           href="#contact"
-                          className="btn-gold btn-label mt-4 inline-flex w-fit items-center justify-center rounded-full px-6 py-3 text-sm font-semibold"
+                          className="btn-gold btn-label mb-16 mt-4 inline-flex w-fit items-center justify-center rounded-full px-6 py-3 text-sm font-semibold sm:mb-24 ls:mb-10"
                         >
                           Plan een gesprek
                         </a>
@@ -180,11 +180,11 @@ export default function PromiseShowcase() {
                       met het paneel, dus geen harde clip of nasleep bij wisselen. */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute left-[55%] hidden aspect-[4/5] w-[21rem] overflow-hidden shadow-2xl shadow-black/50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] [transform:rotate(4deg)] lg:block ${
+                    className={`pointer-events-none absolute left-[55%] hidden aspect-[4/5] w-[23rem] overflow-hidden shadow-2xl shadow-black/50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] [transform:rotate(4deg)] lg:block ${
                       i === 0 ? 'top-[-6rem]' : 'top-[-9rem]'
                     } ${isActive ? 'opacity-100 delay-150' : 'opacity-0 delay-0'}`}
                   >
-                    <Image src={p.image} alt="" fill sizes="21rem" className="object-cover" />
+                    <Image src={p.image} alt="" fill sizes="23rem" className="object-cover" />
                   </div>
                 </div>
               </div>
