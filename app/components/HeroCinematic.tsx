@@ -111,7 +111,7 @@ export default function HeroCinematic() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate flex min-h-[max(640px,min(82lvh,100svh))] w-full overflow-hidden bg-[#191D23] md:min-h-[88svh] ls:min-h-[100svh]"
+      className="relative isolate flex min-h-[calc(max(640px,min(82lvh,100svh))_+_2rem)] w-full overflow-hidden bg-[#191D23] md:min-h-[88svh] ls:min-h-[100svh]"
     >
       {/* ===== 1. Foto ===== */}
       <div className="hero-intro absolute inset-0">
