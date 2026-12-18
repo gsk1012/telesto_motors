@@ -26,15 +26,21 @@ type Slide = {
   logoSrc?: string
 }
 
-const SLIDES: Slide[] = [
+const CAR_SLIDES: Slide[] = [
   { src: '/images/hero/hero-bmw-x5-breed.webp', mobileSrc: '/images/hero/hero-bmw-x5-m.webp', alt: 'Zwarte BMW X5 rijdt door opwaaiende sneeuw tussen ijswanden', desktopFocus: 'md:object-[20%_center] ls:object-[20%_center]' },
   { src: '/images/hero/hero-mercedes-s-ver6.webp', mobileSrc: '/images/hero/hero-mercedes-s-m.webp', alt: 'Premium auto geselecteerd door Telesto', desktopFocus: 'md:object-[50%_center] ls:object-[50%_center]' },
+]
+
+const DESKTOP_SLIDES: Slide[] = [
+  ...CAR_SLIDES,
   { src: '/images/hero/hero-telesto-background.webp', alt: '', desktopFocus: '', logoSrc: '/images/telesto-logo-color.svg' },
 ]
 
 // Wanneer de brede foto geldt: vanaf md, en op een telefoon in liggende stand
 // (zelfde query als het Tailwind `ls:`-scherm in tailwind.config.ts).
-const DESKTOP_MEDIA = '(min-width: 768px), (orientation: landscape) and (max-height: 500px) and (max-width: 1023px)'
+const LANDSCAPE_PHONE_MEDIA = '(orientation: landscape) and (max-height: 500px) and (max-width: 1023px)'
+const DESKTOP_MEDIA = `(min-width: 768px), ${LANDSCAPE_PHONE_MEDIA}`
+const MOBILE_MEDIA = `(width < 768px), ${LANDSCAPE_PHONE_MEDIA}`
 
 /*
  * Eén <picture> per slide in plaats van twee losse <Image>'s die met CSS worden
@@ -62,6 +68,9 @@ export default function HeroCinematic() {
   const sectionRef = useRef<HTMLElement>(null)
   const inView = useInView(sectionRef, '0px')
   const [active, setActive] = useState(0)
+  const [showLogo, setShowLogo] = useState(false)
+  const slides = showLogo ? DESKTOP_SLIDES : CAR_SLIDES
+  const activeIndex = active % slides.length
   // Slide 2+ pas laden als de pagina klaar is, zodat de eerste (LCP) niet concurreert.
   const [preloadRest, setPreloadRest] = useState(false)
 
@@ -79,12 +88,20 @@ export default function HeroCinematic() {
     }
   }, [])
 
+  useEffect(() => {
+    const mobile = window.matchMedia(MOBILE_MEDIA)
+    const update = () => setShowLogo(!mobile.matches)
+    update()
+    mobile.addEventListener('change', update)
+    return () => mobile.removeEventListener('change', update)
+  }, [])
+
   // Wisselt alleen zolang de hero in beeld is.
   useEffect(() => {
     if (!preloadRest || !inView) return
-    const id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), INTERVAL)
+    const id = setInterval(() => setActive((i) => (i + 1) % slides.length), INTERVAL)
     return () => clearInterval(id)
-  }, [preloadRest, inView])
+  }, [preloadRest, inView, slides.length])
 
   // Pauzeer de foto- en mistanimaties zodra de hero uit beeld is.
   useEffect(() => {
@@ -98,13 +115,13 @@ export default function HeroCinematic() {
     >
       {/* ===== 1. Foto ===== */}
       <div className="hero-intro absolute inset-0">
-        {SLIDES.map((slide, i) =>
+        {slides.map((slide, i) =>
           i > 0 && !preloadRest ? null : (
             <div
               key={slide.src}
               className="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out"
-              style={{ opacity: i === active ? 1 : 0 }}
-              aria-hidden={i === active ? undefined : true}
+              style={{ opacity: i === activeIndex ? 1 : 0 }}
+              aria-hidden={i === activeIndex ? undefined : true}
             >
               {/* mobiel: foto omhoog geschoven zodat de auto bovenin staat en de tekst
                   eronder op donkere grond leesbaar is (niet over de grille) */}
@@ -116,7 +133,7 @@ export default function HeroCinematic() {
                     alt="Telesto Motors"
                     width={3240}
                     height={2786}
-                    className="hero-logo absolute left-1/2 top-[59%] h-auto w-[min(38vw,11.5rem)] md:left-[76%] md:top-[48%] md:w-[min(24vw,21rem)] ls:left-[76%] ls:top-[48%] ls:w-[min(22vw,43svh)]"
+                    className="hero-logo absolute left-[76%] top-[48%] h-auto w-[min(24vw,21rem)]"
                   />
                 )}
               </div>
@@ -142,8 +159,9 @@ export default function HeroCinematic() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 md:hidden ls:hidden"
-        style={{ background: 'linear-gradient(180deg, rgba(20,24,30,0.55) 0%, rgba(20,24,30,0) 16%, rgba(20,24,30,0) 36%, rgba(25,29,35,0.88) 52%, #191D23 66%)' }}
+        style={{ background: 'linear-gradient(180deg, rgba(20,24,30,0.65) 0%, rgba(20,24,30,0.15) 20%, rgba(20,24,30,0.48) 36%, rgba(25,29,35,0.94) 50%, #191D23 64%)' }}
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-[#191D23]/90 via-[#191D23]/40 to-transparent ls:block" />
       {/* onderkant: naadloos over in de merkenbalk */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-[#191D23] via-[#191D23]/60 to-transparent" />
 
@@ -172,7 +190,7 @@ export default function HeroCinematic() {
           />
 
           <p
-            className="animate-fade-up mt-6 max-w-lg text-base/relaxed [text-wrap:balance] text-white/75 sm:text-lg/relaxed ls:mt-3 ls:text-base/relaxed"
+            className="animate-fade-up mt-6 max-w-lg text-base/relaxed [text-wrap:balance] text-white/90 sm:text-lg/relaxed md:text-white/75 ls:mt-3 ls:text-base/relaxed ls:text-white/90"
             style={{ animationDelay: '0.55s' }}
           >
             Jouw onafhankelijke autoadviseur: wij zoeken, keuren en onderhandelen. Jij stapt alleen nog in.
