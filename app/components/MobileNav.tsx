@@ -22,7 +22,7 @@ function BurgerBars({ open }: { open: boolean }) {
   const bar =
     'absolute h-[3px] w-7 rounded-full bg-current transition-[transform,opacity] duration-[800ms] ease-in-out motion-reduce:transition-none'
   return (
-    <span aria-hidden="true" className="relative flex h-7 w-7 items-center justify-center">
+    <span aria-hidden="true" className="relative flex h-7 w-7 items-center justify-center text-bronze">
       <span className={`${bar} ${open ? 'rotate-45' : '-translate-y-[8px]'}`} />
       <span className={`${bar} ${open ? 'scale-x-0 opacity-0' : ''}`} />
       <span className={`${bar} ${open ? '-rotate-45' : 'translate-y-[8px]'}`} />
@@ -71,7 +71,7 @@ export default function MobileNav({
           to <body> at the exact same coordinates so it can float above the
           open panel without ever moving. */}
       {!mounted && (
-        <div className="flex h-10 w-10 items-center justify-center text-white lg:hidden">
+        <div className="flex h-10 w-10 items-center justify-center lg:hidden">
           <BurgerBars open={false} />
         </div>
       )}
@@ -173,7 +173,7 @@ export default function MobileNav({
               onClick={open ? closeMenu : openMenu}
               aria-label={open ? 'Menu sluiten' : 'Menu openen'}
               aria-expanded={open}
-              className="fixed right-6 top-8 z-[60] flex h-10 w-10 items-center justify-center text-white lg:hidden ls:top-3"
+              className="fixed right-6 top-8 z-[60] flex h-10 w-10 items-center justify-center lg:hidden ls:top-3"
             >
               <BurgerBars open={open} />
             </button>
