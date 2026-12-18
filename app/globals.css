@@ -131,9 +131,14 @@ body {
   animation: marquee 80s linear infinite;
 }
 
-.link-glow:hover,
 .link-glow:focus-visible {
   text-shadow: 0 0 12px rgb(198 168 122 / 55%);
+}
+
+@media (hover: hover) {
+  .link-glow:hover {
+    text-shadow: 0 0 12px rgb(198 168 122 / 55%);
+  }
 }
 
 /* ===== Cinematische hero (HeroCinematic) ===== */

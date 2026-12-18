@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import type { NavLink } from './StickyNav'
@@ -111,22 +112,22 @@ export default function MobileNav({
                 {/* Links */}
                 <nav className="mt-2 flex flex-col px-8 ls:mt-1 ls:grid ls:grid-flow-col ls:grid-rows-3 ls:gap-x-10">
                   {links.map((item, i) => (
-                    <a
+                    <Link
                       key={item.label}
                       href={item.href}
-                      onClick={closeMenu}
+                      onNavigate={closeMenu}
                       style={{
                         transitionProperty: 'opacity, transform, color, text-shadow',
                         transitionDuration: '900ms, 900ms, 250ms, 250ms',
                         transitionTimingFunction: 'cubic-bezier(0.22,1,0.36,1)',
                         transitionDelay: open ? `${250 + i * 130}ms, ${250 + i * 130}ms, 0ms, 0ms` : '0ms',
                       }}
-                      className={`link-glow py-4 text-base font-medium uppercase tracking-wide text-white/75 hover:text-bronze focus-visible:text-bronze motion-reduce:!transition-none ls:py-3 ls:text-[0.9375rem] ${
+                      className={`link-glow py-4 text-base font-medium uppercase tracking-wide text-white/75 [@media(hover:hover)]:hover:text-bronze focus-visible:text-bronze motion-reduce:!transition-none ls:py-3 ls:text-[0.9375rem] ${
                         open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
                       }`}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   ))}
                 </nav>
 
@@ -137,13 +138,13 @@ export default function MobileNav({
                     open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
                   }`}
                 >
-                  <a
+                  <Link
                     href={ctaHref}
-                    onClick={closeMenu}
+                    onNavigate={closeMenu}
                     className="btn-gold btn-label block rounded-full px-6 py-3.5 text-center text-base font-semibold ls:flex-none ls:py-3"
                   >
                     Afspraak maken
-                  </a>
+                  </Link>
                   <div className="mt-6 flex items-center justify-between ls:mt-0 ls:flex-1">
                     <a
                       href={PHONE_HREF}
