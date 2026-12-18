@@ -205,19 +205,19 @@ export default function ReviewsSpotlight() {
               ref={trackRef}
               role="list"
               aria-label="Klantreviews"
-              className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
+              className="-mr-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 sm:mr-0 [scrollbar-width:none] motion-reduce:scroll-auto after:w-[calc((100%-1rem)/3)] after:shrink-0 after:content-[''] sm:after:content-none [mask-image:linear-gradient(to_right,#000_calc(100%_-_2.75rem),transparent)] sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
             >
               {REVIEWS.map((r) => (
                 <li
                   key={r.name}
-                  className="flex w-[78%] flex-none snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+                  className="flex w-[calc((100%-1rem)/1.5)] flex-none snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
                 >
-                  <figure className="flex w-full flex-col rounded-2xl bg-[#22262E]/85 p-6 ring-1 ring-white/10 backdrop-blur-sm">
+                  <figure className="flex w-full flex-col rounded-2xl bg-[#22262E]/85 p-4 ring-1 ring-inset ring-white/10 backdrop-blur-sm sm:p-6">
                     <Stars />
-                    <blockquote className="mt-5 flex-1 text-[0.95rem] leading-relaxed text-white/85">
+                    <blockquote className="mt-5 flex-1 break-words text-[0.95rem] leading-relaxed text-white/85">
                       {r.quote}
                     </blockquote>
-                    <figcaption className="mt-6 flex items-center gap-3">
+                    <figcaption className="mt-6 flex items-center gap-2.5 sm:gap-3">
                       <span
                         aria-hidden
                         className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-bronze/60 text-sm font-semibold text-bronze"
@@ -225,8 +225,8 @@ export default function ReviewsSpotlight() {
                         {initials(r.name)}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-sm font-semibold text-white">{r.name}</span>
-                        <span className="block text-xs leading-snug text-white/60">{r.role}</span>
+                        <span className="block break-words text-sm font-semibold text-white">{r.name}</span>
+                        <span className="block break-words text-xs leading-snug text-white/60">{r.role}</span>
                       </span>
                     </figcaption>
                   </figure>

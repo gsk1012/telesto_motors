@@ -256,10 +256,8 @@ export default function DienstenPage() {
           </div>
 
           <div className="relative order-1 aspect-[4/5] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[600px] ls:sticky ls:top-16 ls:order-2 ls:aspect-auto ls:h-[calc(100svh-4rem)] ls:self-start">
-            {/* Staande foto in een bredere kolom: volledig tonen (uitgezoomd). De foto
-                zit tegen de rechterrand en de kolom loopt links in een fade over in de
-                crème achtergrond (mobiel: aan beide kanten). */}
-            <div className="absolute inset-y-0 left-1/2 aspect-[700/1247] h-full max-w-none -translate-x-1/2 [-webkit-mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] lg:left-auto lg:right-0 lg:translate-x-0 lg:[-webkit-mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)] ls:left-auto ls:right-0 ls:translate-x-0 ls:[-webkit-mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)] ls:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)]">
+            {/* Staande foto met een zachte overgang naar de crème achtergrond op desktop. */}
+            <div className="absolute inset-y-0 right-0 h-full w-full max-w-none lg:aspect-[700/1247] lg:w-auto lg:[-webkit-mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_5%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.7)_16%,black_22%)]">
               <Image
                 src="/images/diensten/audi-rs6-staand.jpg"
                 alt="Close-up van de voorkant van een grijze Audi RS6 met koplamp en grille in een showroom"
