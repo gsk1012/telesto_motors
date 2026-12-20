@@ -118,15 +118,20 @@ export default function InstagramSlider({ posts, profile }: { posts: InstagramPo
             rel="noopener noreferrer"
             className="link-glow flex items-center gap-3 text-left transition-colors hover:text-white"
           >
-            <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#20242B] ring-1 ring-bronze/60">
-              <Image
-                src={profilePicture ?? "/images/telesto-logo-color.svg"}
-                alt=""
-                fill
-                unoptimized
-                onError={profilePicture ? () => setFailedAvatarUrl(profilePicture) : undefined}
-                className={profilePicture ? "object-cover" : "object-contain p-1.5"}
-              />
+            {/* Instagram-ring: kleurverloop, dunne donkere rand, dan de avatar. */}
+            <span className="shrink-0 rounded-full bg-[linear-gradient(45deg,#f9ce34_0%,#ee2a7b_55%,#6228d7_100%)] p-[2.5px]">
+              <span className="block rounded-full bg-[#14181E] p-[2px]">
+                <span className="relative block h-12 w-12 overflow-hidden rounded-full bg-[#20242B]">
+                  <Image
+                    src={profilePicture ?? "/images/telesto-logo-color.svg"}
+                    alt=""
+                    fill
+                    unoptimized
+                    onError={profilePicture ? () => setFailedAvatarUrl(profilePicture) : undefined}
+                    className={profilePicture ? "object-cover" : "object-contain p-1.5"}
+                  />
+                </span>
+              </span>
             </span>
             <span>
               <span className="block text-sm text-white/75">Telesto Motors</span>
@@ -149,6 +154,16 @@ export default function InstagramSlider({ posts, profile }: { posts: InstagramPo
               )}
             </dl>
           )}
+          <a
+            href={IG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Volg Telesto Motors op Instagram"
+            className="btn-gold btn-label inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
+          >
+            <InstagramGlyph className="h-4 w-4" />
+            Volgen
+          </a>
         </div>
       </div>
 

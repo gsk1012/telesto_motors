@@ -167,7 +167,7 @@ export default function PromiseShowcase() {
                         </p>
                         <a
                           href="#contact"
-                          className="btn-gold btn-label mb-16 mt-4 inline-flex w-fit items-center justify-center rounded-full px-6 py-3 text-sm font-semibold sm:mb-24 ls:mb-10"
+                          className="btn-gold btn-label mb-24 mt-4 inline-flex w-fit items-center justify-center rounded-full px-6 py-3 text-sm font-semibold sm:mb-32 ls:mb-14"
                         >
                           Plan een gesprek
                         </a>
