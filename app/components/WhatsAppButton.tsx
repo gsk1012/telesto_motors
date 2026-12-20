@@ -195,7 +195,7 @@ export default function WhatsAppButton() {
           </div>
         </div>
 
-      {/* Zwevende knop: opent/sluit de popup. Mobiel alleen het icoon. */}
+      {/* Zwevende knop: opent/sluit de popup. Mobiel alleen het icoon, desktop een verticale pil. */}
       <button
           type="button"
           onClick={() => {
@@ -205,7 +205,7 @@ export default function WhatsAppButton() {
           }}
           aria-label={open ? 'WhatsApp venster sluiten' : 'Contacteer ons via WhatsApp'}
           aria-expanded={open}
-          className="pointer-events-auto flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-[#25D366] shadow-lg lg:w-auto lg:justify-start lg:pl-4 lg:pr-5 transition-transform duration-200 hover:scale-105 hover:shadow-xl"
+          className="pointer-events-auto flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-[#25D366] shadow-lg lg:h-auto lg:flex-col-reverse lg:gap-3 lg:pb-3.5 lg:pt-5 transition-transform duration-200 hover:scale-105 hover:shadow-xl"
         >
           <span className="relative flex h-7 w-7 flex-none items-center justify-center">
             <WhatsAppIcon
@@ -227,7 +227,8 @@ export default function WhatsAppButton() {
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </span>
-          <span className="hidden text-sm font-semibold text-white lg:inline">Contacteer ons</span>
+          {/* Desktop: verticale tekst (leest van onder naar boven), het icoon blijft rechtop. */}
+          <span className="hidden rotate-180 whitespace-nowrap text-sm font-semibold text-white [writing-mode:vertical-rl] lg:inline">Contacteer ons</span>
         </button>
     </div>
   )
